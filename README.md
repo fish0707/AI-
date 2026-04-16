@@ -1,20 +1,107 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# 📘 AI 客服稽核系統 - 部署與客製化手冊
 
-# Run and deploy your AI Studio app
+這套系統是一套結合 **React 前端**、**Google Gemini AI** 與 **Google Workspace (Sheets/Drive)** 的自動化稽核工具。
 
-This contains everything you need to run your app locally.
+若您想要將此工具移植到您的環境，或修改為不同產業（如：電信、銀行、保險、電商）的稽核工具，請務必詳讀以下規範。
 
-View your app in AI Studio: https://ai.studio/apps/drive/1NH8YjEWvuiPpG5LiDEswJUsuCCF74XP2
+---
 
-## Run Locally
+## 🛠️ 核心架構說明
 
-**Prerequisites:**  Node.js
+系統運作依賴三大支柱：
+1.  **前端 (React App)**：操作介面，負責錄音、呼叫 AI、解析報告格式。
+2.  **後端 (Google Apps Script, GAS)**：API 中繼站，負責讀取雲端規則 (`.md`)、寫入試算表。
+3.  **資料庫與規則 (Google Drive & Sheets)**：存放稽核標準與歷史資料。
 
+---
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🚀 步驟一：Google Drive 規則設定 (⚠️ 重要)
+
+請在 Google Drive 建立 `Rules` 資料夾，並依照下表建立 `.md` 檔案。
+系統後端程式碼會自動讀取資料夾內**所有檔案**並依檔名排序合併。
+
+> **關於 `index.md` 的迷思澄清：**
+> 在此資料夾中的 `index.md` 只是普通的規則文字檔（通常用於放總覽或備註）。
+> **刪除它不會導致系統讀不到規則**，因為讀取邏輯是寫在後端程式碼 (Apps Script) 裡的，並非由 `index.md` 控制。
+
+### 🛑 紅色警戒區：絕對不可刪改 (System Critical)
+**請直接複製貼上以下內容，一個字都不要改。**
+
+| 檔名 | 嚴禁變更的關鍵內容 (Line-by-Line) | 為什麼不能動？ |
+| :--- | :--- | :--- |
+| **00_identity.md** | **(檔案後半段)**<br>`【前提：逐字稿來源與格式說明】`<br>`本稽核任務收到的逐字稿是由另一位 AI「司法聲學鑑識專家」所產出。`<br>`此逐字稿具備以下特點，需專注於「還原現場」，請在稽核時納入考量...` | **這是 AI 的「眼睛」。**<br>這段話告訴 AI 如何看懂逐字稿格式。若刪除或修改，AI 會分不清楚誰是客戶、誰是專員，導致評分全錯。 |
+| **07_output.md** | **(標題格式)**<br>`【D. 違規扣分項】`<br>`改善建議：` | **這是 Excel 的「欄位」。**<br>前端程式碼寫死用 `Regex` 抓取這些關鍵字。若您改成 `【D. 缺失項目】`，程式會找不到對應文字，導致 Excel 該欄位一片空白。 |
+| **08_tracking.md** | **(核心邏輯)**<br>`請比對該員的「歷史改善承諾」與「本次表現」。`<br>`若本次重犯，請標註 [⚠️ 改善計畫未落實]。` | **這是系統的「記憶」。**<br>這是串聯「人員輔導總表」與「本次稽核」的關鍵邏輯。若刪除，系統將失去追蹤改善成效的能力。 |
+
+### 🟡 黃色注意區：僅限微調 (Sensitive)
+**可以增加內容，但核心指令必須保留。**
+
+| 檔名 | 範例與修改界線 |
+| :--- | :--- |
+| **transcription.md** | **🔴 必要指令 (不可刪)：**<br>`請將音檔轉錄為逐字稿，標註 Speaker A 與 Speaker B。`<br><br>🟢 **可自訂內容 (寫在下方)：**<br>`專有名詞修正庫：`<br>`- 把 '智生活' 改成 '致生活'`<br>`- 把 '福委會' 改成 '管委會'` |
+| **00_identity.md** | **🔴 必要指令 (不可刪)：**<br>(見上方紅色警戒區的「逐字稿來源說明」)<br><br>🟢 **可自訂內容 (寫在最上方)：**<br>原版：`你是一位資深客服品質稽核員...`<br>修改版：`你是一位資深【電銷教練】` 或 `你是一位資深【技術支援導師】` |
+
+### 🟢 綠色安全區：完全客製化 (Business Logic)
+**這區的檔案您可以完全重寫，用來適應不同的客服型態 (如：接聽客服 vs 外撥業務)。**
+
+| 檔名 | 修改範例 (從「一般客服」轉為「外撥推銷」) |
+| :--- | :--- |
+| **01_context.md** | 原：`情境：客戶進線查詢帳單問題。`<br>改：`情境：主動外撥推廣 5G 續約方案，目標是提高 ARPU。` |
+| **02_manners.md** | 原：`必須說「蔽姓X」、「很高興為您服務」。`<br>改：`開頭必須確認「方便耽誤您兩分鐘嗎？」，結束時需再次確認方案生效日。` |
+| **03_scenarios.md** | 原：`SOP: 核對身分 -> 查詢資料 -> 解決問題 -> 結案。`<br>改：`SOP: 引起興趣 -> 挖掘需求 -> 介紹資費 -> 異議處理 -> 促單成交。` |
+| **04_objections.md** | 原：`當客戶抱怨費用過高時，解釋計費區間。`<br>改：`當客戶說「不需要」時，需運用「Feel, Felt, Found」技巧進行第二次嘗試。` |
+| **05_scoring.md** | 原：`A區禮儀佔 20%，B區解決率佔 40%。`<br>改：`A區禮儀佔 10%，B區推廣積極度與成交技巧佔 60%。` |
+| **06_glossary.md** | 原：`違禁詞：不知道、不清楚。`<br>改：`違禁詞：僅限今日 (需符合公平會規範)、保證不斷線 (技術無法保證)。` |
+| **index.md** | (選用) 用於放置不屬於上述分類的臨時規則或備註。**刪除此檔無影響。** |
+
+---
+
+## ⚡ 步驟二：部署 Google Apps Script (後端)
+
+1.  建立一個新的 Google Sheet。
+    *   分頁 1：`總表`
+    *   分頁 2：`人員輔導總表`
+    *   分頁 3：`ID對應表` (A欄:姓名, B欄:試算表ID)
+2.  點選 `擴充功能` > `Apps Script`。
+3.  複製專案中的 `UPDATE_YOUR_GOOGLE_SCRIPT.js` 貼上。
+4.  **修改最上方的 ID 設定：**
+
+```javascript
+var SPREADSHEET_ID = '您的_主試算表_ID';
+var DRIVE_FOLDER_ID = '您的_Reports資料夾_ID';
+var RULES_FOLDER_ID = '您的_Rules資料夾_ID';
+```
+
+5.  **部署為網路應用程式 (Web App)：**
+    *   權限設定務必選擇：**`所有人 (Anyone)`**。
+    *   取得 `Web App URL`。
+
+---
+
+## 💻 步驟三：前端設定
+
+1.  開啟前端專案。
+2.  修改 `App.tsx` 中的連線網址：
+
+```typescript
+const GAS_UPLOAD_URL = "https://script.google.com/macros/s/您的_DEPLOY_ID/exec";
+```
+
+3.  確認 `.env` 檔案中已設定 `API_KEY` (Gemini API)。
+
+---
+
+## 📋 除錯指南 (Troubleshooting)
+
+**Q: 我改了規則，但 AI 好像沒讀到？**
+A: 請回到網頁前端，點擊右上角的 **「🔄 更新規則」** 按鈕。這會強制前端重新從 Google Drive 下載最新的 `.md` 檔案內容。
+
+**Q: 為什麼 Excel 裡面「違規項目」那欄是空的，但網頁上有顯示？**
+A: 您可能在 `07_output.md` 裡改到了 `【D. 違規扣分項】` 這幾個字。請改回原狀，這是程式抓資料的錨點。
+
+**Q: 逐字稿顯示 Speaker 1 / Speaker 2，而不是 客戶 / 專員？**
+A: 您可能刪除了 `00_identity.md` 後半段關於「司法聲學鑑識專家」的格式說明，導致 AI 分辨不出角色。
+
+---
+
+*文件產出日期：2024/05/29*

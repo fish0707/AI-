@@ -1,7 +1,5 @@
 {
-  "name": "Conversation Analyst AI",
-  "description": "An AI-powered tool that provides objective analysis of conversation texts, highlighting key topics and emotional dynamics to improve communication.",
-  "requestFramePermissions": [
-    "microphone"
-  ]
+  "name": "AI 客服稽核專員",
+  "description": "提供通話錄音稽核、AI 模擬演練與教學影音生成功能，並支援將數據同步至 Google Sheets 儀表板。",
+  "requestFramePermissions": ["microphone"]
 }

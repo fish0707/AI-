@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提報話術稽核儀表板</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 h-screen overflow-hidden flex">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white border-r border-slate-200 flex flex-col shadow-sm z-10">
+        <div class="p-6 border-b border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                    <i data-lucide="layout-dashboard"></i>
+                </div>
+                <h1 class="font-bold text-xl tracking-tight text-slate-800">稽核管理系統</h1>
+            </div>
+            <div class="relative">
+                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+                <input type="text" id="staffSearch" placeholder="搜尋人員..." class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 transition-all">
+            </div>
+        </div>
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar" id="staffList">
+            <!-- Staff items will be injected here -->
+            <div class="animate-pulse space-y-4 p-4">
+                <div class="h-10 bg-slate-100 rounded-xl"></div>
+                <div class="h-10 bg-slate-100 rounded-xl"></div>
+                <div class="h-10 bg-slate-100 rounded-xl"></div>
+            </div>
+        </nav>
+        <div class="p-6 border-t border-slate-100 bg-slate-50/50">
+            <div class="flex items-center gap-3 text-slate-500">
+                <i data-lucide="user-circle" class="w-5 h-5"></i>
+                <span class="text-sm font-medium">管理者模式</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-slate-50 relative custom-scrollbar">
+        <!-- Header -->
+        <header class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 py-4 flex items-center justify-between z-20">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800" id="currentStaffName">請選擇人員</h2>
+                <p class="text-slate-500 text-sm flex items-center gap-1">
+                    <i data-lucide="calendar" class="w-3 h-3"></i> 數據區間：最近 30 天
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all shadow-sm">
+                    <i data-lucide="filter" class="w-4 h-4"></i> 篩選
+                </button>
+                <button onclick="refreshData()" class="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-all shadow-md shadow-indigo-200">
+                    重新整理 <i data-lucide="refresh-cw" class="w-4 h-4 ml-1"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-7xl mx-auto space-y-8" id="dashboardContent" style="display:none;">
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 bg-blue-50 text-blue-600 rounded-2xl">
+                            <i data-lucide="bar-chart-3"></i>
+                        </div>
+                        <span class="text-xs font-bold text-green-500 bg-green-50 px-2 py-1 rounded-lg">+5%</span>
+                    </div>
+                    <p class="text-slate-500 text-sm font-medium">平均得分</p>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-1" id="kpiAvgScore">0</h3>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-2xl">
+                            <i data-lucide="check-circle-2"></i>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-500 bg-emerald-50 px-2 py-1 rounded-lg">穩定</span>
+                    </div>
+                    <p class="text-slate-500 text-sm font-medium">合格率</p>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-1" id="kpiPassRate">0%</h3>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <span class="text-xs font-bold text-indigo-500 bg-indigo-50 px-2 py-1 rounded-lg">Active</span>
+                    </div>
+                    <p class="text-slate-500 text-sm font-medium">稽核次數</p>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-1" id="kpiAuditCount">0</h3>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                    <h4 class="text-lg font-bold text-slate-800 mb-6">得分趨勢</h4>
+                    <canvas id="trendChart" height="200"></canvas>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                    <h4 class="text-lg font-bold text-slate-800 mb-6">能力分佈</h4>
+                    <canvas id="radarChart" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="p-8 border-b border-slate-100">
+                    <h4 class="text-lg font-bold text-slate-800">歷史紀錄</h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-50/50 text-slate-500 text-xs font-bold uppercase tracking-wider">
+                                <th class="px-8 py-4">日期</th>
+                                <th className="px-8 py-4">得分</th>
+                                <th className="px-8 py-4">狀態</th>
+                                <th className="px-8 py-4">面談結果</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody" class="divide-y divide-slate-100">
+                            <!-- Rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="flex flex-col items-center justify-center h-full text-slate-400">
+            <i data-lucide="users" class="w-16 h-16 mb-4 opacity-20"></i>
+            <p class="text-lg font-medium">請從左側選擇一位同仁查看數據</p>
+        </div>
+    </main>
+
+    <script>
+        // --- Mock Data (In GAS, replace with google.script.run) ---
+        const MOCK_DATA = {
+            staff: [
+                { id: '1', name: '陳小明', role: '客服專員' },
+                { id: '2', name: '林美玲', role: '客服專員' },
+                { id: '3', name: '王大同', role: '資深專員' }
+            ],
+            audits: [
+                { staffId: '1', date: '2026-03-25', score: 85, status: 'pass', notes: '開場白親切，邏輯清晰。' },
+                { staffId: '1', date: '2026-03-28', score: 92, status: 'pass', notes: '進步明顯，處理異議非常專業。' },
+                { staffId: '2', date: '2026-03-26', score: 75, status: 'fail', notes: '語速過快，未確認需求。' }
+            ]
+        };
+
+        let trendChart, radarChart;
+
+        function init() {
+            lucide.createIcons();
+            renderStaffList(MOCK_DATA.staff);
+            
+            // Search functionality
+            document.getElementById('staffSearch').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = MOCK_DATA.staff.filter(s => s.name.toLowerCase().includes(term));
+                renderStaffList(filtered);
+            });
+        }
+
+        function renderStaffList(list) {
+            const container = document.getElementById('staffList');
+            container.innerHTML = list.map(staff => `
+                <button onclick="selectStaff('${staff.id}')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 text-slate-600 transition-all text-left">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                        ${staff.name[0]}
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">${staff.name}</p>
+                        <p class="text-xs opacity-70">${staff.role}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function selectStaff(id) {
+            const staff = MOCK_DATA.staff.find(s => s.id === id);
+            const audits = MOCK_DATA.audits.filter(a => a.staffId === id);
+            
+            document.getElementById('currentStaffName').innerText = staff.name + ' 的儀表板';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+            
+            updateKPIs(audits);
+            updateTable(audits);
+            updateCharts(audits);
+        }
+
+        function updateKPIs(audits) {
+            const avg = audits.length ? Math.round(audits.reduce((a, b) => a + b.score, 0) / audits.length) : 0;
+            const pass = audits.length ? Math.round((audits.filter(a => a.status === 'pass').length / audits.length) * 100) : 0;
+            
+            document.getElementById('kpiAvgScore').innerText = avg;
+            document.getElementById('kpiPassRate').innerText = pass + '%';
+            document.getElementById('kpiAuditCount').innerText = audits.length;
+        }
+
+        function updateTable(audits) {
+            const tbody = document.getElementById('auditTableBody');
+            tbody.innerHTML = audits.map(a => `
+                <tr class="hover:bg-slate-50/50 transition-all">
+                    <td class="px-8 py-4 text-sm font-medium text-slate-700">${a.date}</td>
+                    <td class="px-8 py-4 text-sm font-bold ${a.score >= 80 ? 'text-indigo-600' : 'text-amber-600'}">${a.score}</td>
+                    <td class="px-8 py-4">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${a.status === 'pass' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">
+                            ${a.status === 'pass' ? '合格' : '待加強'}
+                        </span>
+                    </td>
+                    <td class="px-8 py-4 text-sm text-slate-500">${a.notes}</td>
+                </tr>
+            `).join('');
+        }
+
+        function updateCharts(audits) {
+            if (trendChart) trendChart.destroy();
+            if (radarChart) radarChart.destroy();
+
+            const ctxTrend = document.getElementById('trendChart').getContext('2d');
+            trendChart = new Chart(ctxTrend, {
+                type: 'line',
+                data: {
+                    labels: audits.map(a => a.date),
+                    datasets: [{
+                        label: '得分',
+                        data: audits.map(a => a.score),
+                        borderColor: '#4f46e5',
+                        tension: 0.4,
+                        fill: true,
+                        backgroundColor: 'rgba(79, 70, 229, 0.05)'
+                    }]
+                },
+                options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            radarChart = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['開場', '需求', '提報', '結尾'],
+                    datasets: [{
+                        data: [80, 70, 90, 85],
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.2)'
+                    }]
+                },
+                options: { plugins: { legend: { display: false } }, scales: { r: { beginAtZero: true, max: 100 } } }
+            });
+        }
+
+        function refreshData() {
+            // In GAS: google.script.run.withSuccessHandler(data => { ... }).getDashboardData();
+            alert('正在從 Google Sheets 同步數據...');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
