@@ -126,6 +126,27 @@ export default async function HomePage() {
         </section>
       )}
 
+      {settings.brandStory && (
+        <section className="container section brand-story">
+          <div className="brand-story-media">
+            <MediaImage media={settings.brandImage} fallbackLabel={settings.brandName} />
+          </div>
+          <div>
+            <p className="eyebrow">關於我們</p>
+            <h2>{settings.tagline || settings.brandName}</h2>
+            {settings.brandStory
+              .split('\n')
+              .filter((l) => l.trim())
+              .map((l, i) => (
+                <p key={i}>{l}</p>
+              ))}
+            <Link href="/info/about" className="btn btn-outline">
+              認識{settings.brandName}
+            </Link>
+          </div>
+        </section>
+      )}
+
       <section className="container section">
         <h2 className="center">為什麼選擇{settings.brandName}</h2>
         <div className="promise-grid">

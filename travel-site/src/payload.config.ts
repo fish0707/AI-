@@ -88,6 +88,8 @@ export default buildConfig({
   db: sqliteD1Adapter({
     binding: cloudflare.env.D1,
     prodMigrations: migrations,
+    // Schema changes go through migrations only (npm run migrate), locally and in production.
+    push: false,
   }),
   logger: isProduction ? cloudflareLogger : undefined,
   plugins: [

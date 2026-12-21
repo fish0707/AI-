@@ -730,6 +730,19 @@ export interface SiteSetting {
   brandName: string;
   tagline?: string | null;
   logo?: (number | null) | Media;
+  /**
+   * 色碼，例如 #0e5a6b。用於選單、按鈕、標題。
+   */
+  primaryColor?: string | null;
+  /**
+   * 用於價格與主要行動按鈕。
+   */
+  accentColor?: string | null;
+  /**
+   * 2–4 句話介紹公司特色、經營理念與服務對象。換行會分段。
+   */
+  brandStory?: string | null;
+  brandImage?: (number | null) | Media;
   defaultDescription?: string | null;
   companyName: string;
   licenseNo?: string | null;
@@ -787,6 +800,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   brandName?: T;
   tagline?: T;
   logo?: T;
+  primaryColor?: T;
+  accentColor?: T;
+  brandStory?: T;
+  brandImage?: T;
   defaultDescription?: T;
   companyName?: T;
   licenseNo?: T;

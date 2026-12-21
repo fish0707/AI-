@@ -47,6 +47,10 @@ await payload.updateGlobal({
   data: {
     brandName: '晴旅旅行社',
     tagline: '帶你看見更遠的風景',
+    primaryColor: '#0e5a6b',
+    accentColor: '#e8711a',
+    brandStory:
+      '（範例文字）我們相信旅行不只是走過景點，而是與家人朋友一起留下的回憶。\n從行程設計、報名到出發前說明，同一位專員全程陪伴，讓每一位旅客都能安心出發。',
     defaultDescription: '團體旅遊、自由行、客製包團與企業旅遊，日本、韓國、東南亞、歐洲行程，專人一對一服務。',
     companyName: '晴旅旅行社股份有限公司（範例）',
     licenseNo: '交觀甲字第0000號（範例）',

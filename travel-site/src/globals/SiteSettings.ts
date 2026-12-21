@@ -1,5 +1,9 @@
 import type { GlobalConfig } from 'payload'
+import type { TextFieldSingleValidation } from 'payload'
 import { canEditContent } from '../access'
+
+const hexColor: TextFieldSingleValidation = (value) =>
+  !value || /^#[0-9a-fA-F]{6}$/.test(value) ? true : '請輸入 6 位數色碼，例如 #0e5a6b'
 
 /** Company details shown in the header, footer and structured data. */
 export const SiteSettings: GlobalConfig = {
@@ -17,6 +21,34 @@ export const SiteSettings: GlobalConfig = {
             { name: 'brandName', label: '品牌名稱', type: 'text', required: true, defaultValue: '旅行社名稱' },
             { name: 'tagline', label: '標語', type: 'text' },
             { name: 'logo', label: 'Logo', type: 'upload', relationTo: 'media' },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'primaryColor',
+                  label: '品牌主色',
+                  type: 'text',
+                  defaultValue: '#0e5a6b',
+                  validate: hexColor,
+                  admin: { description: '色碼，例如 #0e5a6b。用於選單、按鈕、標題。' },
+                },
+                {
+                  name: 'accentColor',
+                  label: '強調色',
+                  type: 'text',
+                  defaultValue: '#e8711a',
+                  validate: hexColor,
+                  admin: { description: '用於價格與主要行動按鈕。' },
+                },
+              ],
+            },
+            {
+              name: 'brandStory',
+              label: '品牌故事（首頁「關於我們」區塊）',
+              type: 'textarea',
+              admin: { description: '2–4 句話介紹公司特色、經營理念與服務對象。換行會分段。' },
+            },
+            { name: 'brandImage', label: '品牌形象照（首頁「關於我們」區塊）', type: 'upload', relationTo: 'media' },
             {
               name: 'defaultDescription',
               label: '網站預設描述（SEO）',

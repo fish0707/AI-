@@ -775,6 +775,35 @@ textarea:focus {
   padding: 20px 24px;
 }
 
+/* ---------- Brand story ---------- */
+.brand-story {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.brand-story-media {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.brand-story-media img,
+.brand-story-media .img-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--c-accent-dark);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+}
+
 /* ---------- Articles ---------- */
 .article-grid {
   display: grid;
@@ -1607,6 +1636,7 @@ textarea:focus {
   }
 
   .list-layout,
+  .brand-story,
   .tour-head,
   .form-layout,
   .cost-grid {
