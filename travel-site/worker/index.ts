@@ -234,6 +234,16 @@ export default {
     if (pathname === '/staff/inquiries' || pathname === '/staff/inquiries.csv') {
       return staffInquiries(request, env, pathname.endsWith('.csv'))
     }
+    // Prefetch data of dynamic routes: files were renamed from `$` to `_` at build time
+    // (scripts/rename-dollar-files.mjs) because `$` makes Cloudflare's asset server loop.
+    if (pathname.includes('/__next.')) {
+      const decoded = decodeURIComponent(pathname)
+      if (decoded.includes('$')) {
+        const url = new URL(request.url)
+        url.pathname = decoded.replaceAll('$', '_')
+        return env.ASSETS.fetch(new Request(url, request))
+      }
+    }
     return env.ASSETS.fetch(request)
   },
 } satisfies ExportedHandler<Env>

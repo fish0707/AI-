@@ -6,9 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "preview": "next build && wrangler dev",
-    "deploy": "npm run db:migrate:remote && next build && wrangler deploy",
+    "build": "next build && node scripts/rename-dollar-files.mjs",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run db:migrate:remote && npm run build && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker"
