@@ -34,7 +34,9 @@ export type SiteSettings = {
 export type Homepage = {
   slides?: { image?: Image; title: string; subtitle?: string; link?: string }[]
   featuredTours?: string[]
+  categories?: { title: string; text?: string; link: string; image?: Image }[]
   promises?: { title: string; text?: string }[]
+  ctaImage?: Image
 }
 
 export type Destination = {

@@ -35,5 +35,6 @@
     }
   ],
   "notes": "本行程為範例，實際行程、價格依人數、日期與需求報價。",
-  "published": true
+  "published": true,
+  "heroImage": "/uploads/tour-okinawa.webp"
 }

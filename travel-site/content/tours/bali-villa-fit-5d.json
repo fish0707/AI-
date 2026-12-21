@@ -20,5 +20,6 @@
   "includes": "來回經濟艙機票\n四晚住宿含早餐\n機場來回接送",
   "excludes": "簽證費用\n當地行程與餐食\n個人消費",
   "notes": "出發日期可自選，價格依日期與房況浮動，請洽專人報價。\n護照效期需在回程日後 6 個月以上。",
-  "published": true
+  "published": true,
+  "heroImage": "/uploads/tour-bali.webp"
 }

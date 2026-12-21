@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { JsonLd } from '@/components/JsonLd'
+import { HeroCarousel } from '@/components/HeroCarousel'
 import { MediaImage } from '@/components/MediaImage'
 import { SearchBox } from '@/components/SearchBox'
 import { TourCard } from '@/components/TourCard'
@@ -14,11 +15,11 @@ const defaultPromises = [
   { title: '客製包團', text: '家族、公司、社團出遊，依人數、預算與需求量身規劃。' },
 ]
 
-const categories = [
-  { href: '/tours?type=group', title: '團體旅遊', text: '領隊全程帶領，安心出發', icon: '🧳' },
-  { href: '/tours?type=fit', title: '自由行', text: '機票＋飯店，自己安排步調', icon: '🗺️' },
-  { href: '/custom', title: '客製包團', text: '家族・企業・社團量身規劃', icon: '✨' },
-  { href: '/tours?type=partner', title: '精選合作行程', text: '嚴選優質同業行程', icon: '🤝' },
+const defaultCategories = [
+  { link: '/tours?type=group', title: '團體旅遊', text: '領隊全程帶領，安心出發' },
+  { link: '/tours?type=fit', title: '自由行', text: '機票＋飯店，自己安排步調' },
+  { link: '/custom', title: '客製包團', text: '家族・企業・社團量身規劃' },
+  { link: '/tours?type=partner', title: '精選合作行程', text: '嚴選優質同業行程' },
 ]
 
 export default function HomePage() {
@@ -37,6 +38,9 @@ export default function HomePage() {
     ? home.slides
     : [{ title: settings.tagline || '帶你看見更遠的風景', subtitle: '團體旅遊・自由行・客製包團', image: undefined, link: '/tours' }]
   const promises = home.promises?.length ? home.promises : defaultPromises
+  const categories: { link: string; title: string; text?: string; image?: string }[] = home.categories?.length
+    ? home.categories
+    : defaultCategories
 
   return (
     <>
@@ -54,7 +58,7 @@ export default function HomePage() {
         }}
       />
       <section className="hero">
-        <div className="hero-slides" aria-roledescription="carousel">
+        <HeroCarousel count={slides.length}>
           {slides.map((s, i) => (
             <div className="hero-slide" key={i}>
               <MediaImage src={s.image} alt={s.title} className="hero-img" priority={i === 0} />
@@ -69,7 +73,7 @@ export default function HomePage() {
               </div>
             </div>
           ))}
-        </div>
+        </HeroCarousel>
         <div className="container hero-search">
           <SearchBox destinations={destinations} />
         </div>
@@ -78,12 +82,12 @@ export default function HomePage() {
       <section className="container section">
         <div className="category-grid">
           {categories.map((c) => (
-            <Link key={c.href} href={c.href} className="category-card">
-              <span className="category-icon" aria-hidden>
-                {c.icon}
+            <Link key={c.link} href={c.link} className="category-card">
+              <MediaImage src={c.image} alt="" />
+              <span className="category-text">
+                <strong>{c.title}</strong>
+                {c.text && <span>{c.text}</span>}
               </span>
-              <strong>{c.title}</strong>
-              <span>{c.text}</span>
             </Link>
           ))}
         </div>
@@ -156,7 +160,8 @@ export default function HomePage() {
       </section>
 
       <section className="container section">
-        <div className="cta-banner">
+        <div className={`cta-banner${home.ctaImage ? ' has-image' : ''}`}>
+          {home.ctaImage && <MediaImage src={home.ctaImage} alt="" className="cta-bg" />}
           <div>
             <h2>想要一趟專屬的旅程？</h2>
             <p>員工旅遊、家族出遊、畢業旅行、獎勵旅遊，告訴我們人數與預算，專人為您規劃行程與報價。</p>

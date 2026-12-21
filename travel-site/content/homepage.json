@@ -3,17 +3,47 @@
     {
       "title": "冬季北海道・雪祭與流冰",
       "subtitle": "保證出團，領隊全程帶領",
-      "link": "/tours?destination=hokkaido"
+      "link": "/tours?destination=hokkaido",
+      "image": "/uploads/slide-hokkaido.webp"
     },
     {
       "title": "2027 京阪神賞櫻",
       "subtitle": "早鳥報名中",
-      "link": "/tours?destination=kansai"
+      "link": "/tours?destination=kansai",
+      "image": "/uploads/slide-kansai.webp"
     },
     {
       "title": "員工旅遊・企業包團",
       "subtitle": "依人數與預算免費規劃",
-      "link": "/custom"
+      "link": "/custom",
+      "image": "/uploads/slide-okinawa.webp"
     }
-  ]
+  ],
+  "categories": [
+    {
+      "title": "團體旅遊",
+      "text": "領隊全程帶領，安心出發",
+      "link": "/tours?type=group",
+      "image": "/uploads/cat-group.webp"
+    },
+    {
+      "title": "自由行",
+      "text": "機票＋飯店，自己安排步調",
+      "link": "/tours?type=fit",
+      "image": "/uploads/cat-fit.webp"
+    },
+    {
+      "title": "客製包團",
+      "text": "家族・企業・社團量身規劃",
+      "link": "/custom",
+      "image": "/uploads/cat-custom.webp"
+    },
+    {
+      "title": "精選合作行程",
+      "text": "嚴選優質同業行程",
+      "link": "/tours?type=partner",
+      "image": "/uploads/cat-partner.webp"
+    }
+  ],
+  "ctaImage": "/uploads/cta.webp"
 }

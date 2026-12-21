@@ -62,5 +62,6 @@
   "includes": "來回火車票\n住宿、餐食、門票、遊覽車\n旅行業責任保險",
   "excludes": "個人消費\n小費",
   "notes": "國內旅遊適用國內旅遊定型化契約。",
-  "published": true
+  "published": true,
+  "heroImage": "/uploads/tour-hualien.webp"
 }

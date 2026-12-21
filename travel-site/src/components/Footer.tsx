@@ -58,6 +58,7 @@ export function Footer({
               </li>
             ))}
             <li><Link href="/inquiry?type=contact">聯絡我們</Link></li>
+            <li><Link href="/credits">圖片來源</Link></li>
           </ul>
           <div className="footer-social">
             {settings.lineUrl && <a href={settings.lineUrl} target="_blank" rel="noopener noreferrer">LINE</a>}

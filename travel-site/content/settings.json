@@ -18,5 +18,6 @@
   "address": "台北市中山區範例路 100 號 8 樓",
   "businessHours": "週一至週五 09:00–18:00，週六 10:00–16:00",
   "lineUrl": "https://line.me/",
-  "facebookUrl": "https://www.facebook.com/"
+  "facebookUrl": "https://www.facebook.com/",
+  "brandImage": "/uploads/tour-okinawa.webp"
 }

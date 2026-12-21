@@ -97,6 +97,18 @@ singletons:
         display_fields: [title]
         multiple: true
         required: false
+      - name: categories
+        label: 商品分類圖塊（四格）
+        label_singular: 分類
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+          - { name: title, label: 標題, widget: string }
+          - { name: text, label: 說明, widget: string, required: false }
+          - { name: link, label: 連結, widget: string, hint: '例：/tours?type=group' }
+          - { name: image, label: 圖片, widget: image, required: false }
+      - { name: ctaImage, label: 客製包團橫幅背景圖, widget: image, required: false }
       - name: promises
         label: 服務承諾
         label_singular: 承諾

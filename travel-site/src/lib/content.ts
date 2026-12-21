@@ -70,6 +70,15 @@ export const getPages = cache((): Page[] =>
 )
 
 /** Markdown written by staff in the CMS. Raw HTML is escaped rather than rendered. */
+export type Credit = { image: string; title: string; author: string; license: string; licenseUrl?: string; source: string }
+export const getCredits = cache((): Credit[] => {
+  try {
+    return readJson<Credit[]>('credits.json')
+  } catch {
+    return []
+  }
+})
+
 export const renderMarkdown = (md?: string): string => {
   if (!md) return ''
   const renderer = new marked.Renderer()

@@ -2,5 +2,6 @@
   "name": "首爾",
   "region": "korea",
   "order": 40,
-  "intro": "購物、美食、韓劇場景與冬季滑雪。"
+  "intro": "購物、美食、韓劇場景與冬季滑雪。",
+  "heroImage": "/uploads/dest-seoul.webp"
 }
