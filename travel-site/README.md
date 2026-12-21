@@ -12,6 +12,17 @@
 
 > 免費方案的 Worker 單次請求 CPU 10ms、每日 10 萬次請求；這個 Worker 只處理表單與員工頁，一般旅行社流量遠低於此。網頁本身走靜態檔案，不算請求數。
 
+## 目前部署
+
+| 項目 | 值 |
+| --- | --- |
+| 網址 | https://quanhan.travel-site.workers.dev |
+| Cloudflare 帳號 | 全航 |
+| Worker 名稱 | `quanhan`（須與 `wrangler.jsonc` 的 `name` 相同） |
+| D1 資料庫 | `travel-site` |
+| 自動部署 | Workers Builds，分支 `claude/eager-curie-421v88`，Path `travel-site` |
+| 網址設定 | `.env.production` 的 `NEXT_PUBLIC_SITE_URL` |
+
 ## 功能
 
 - 首頁：輪播、搜尋（目的地／月份／關鍵字）、四種商品入口、精選行程、熱門目的地、品牌故事、服務承諾、旅遊誌
@@ -79,7 +90,7 @@ npx wrangler deploy
 
 ### 4. 設定自動部署（內容改了網站自動更新）
 
-Cloudflare 後台 → Workers & Pages → travel-site → Settings → **Builds** → Connect 到 GitHub repo：
+Cloudflare 後台 → Workers & Pages → quanhan → Settings → **Builds** → Connect 到 GitHub repo：
 
 | 欄位 | 值 |
 | --- | --- |
@@ -104,7 +115,7 @@ Cloudflare 後台 → Workers & Pages → travel-site → Settings → **Builds*
 | Turnstile 防機器人 | 建置變數 `NEXT_PUBLIC_TURNSTILE_SITE_KEY`＋secret `TURNSTILE_SECRET_KEY` |
 | Email 通知 | `RESEND_API_KEY`、`NOTIFY_FROM_EMAIL`（需驗證網域）；收件人在後台「網站設定 → 新詢問通知 Email」 |
 | LINE 通知 | `LINE_CHANNEL_ACCESS_TOKEN`、`LINE_NOTIFY_TO`（使用者或群組 ID）。LINE Notify 已停止服務，改用 Messaging API |
-| 自訂網域 | Workers → travel-site → Settings → Domains & Routes，並把建置變數 `NEXT_PUBLIC_SITE_URL` 改成新網址 |
+| 自訂網域 | Workers → quanhan → Settings → Domains & Routes，並把 `.env.production` 的 `NEXT_PUBLIC_SITE_URL` 改成新網址 |
 
 ## 查看詢問單
 
