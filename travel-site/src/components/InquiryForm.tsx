@@ -3,13 +3,32 @@
 import Link from 'next/link'
 import Script from 'next/script'
 import { useActionState } from 'react'
-import { submitInquiry } from '@/app/(frontend)/actions'
 import type { InquiryState } from '@/lib/inquirySchema'
 
 export type InquiryTourOption = {
   slug: string
   title: string
   departures: { value: string; label: string }[]
+}
+
+/** Posts the form to the Cloudflare Worker at /api/inquiry (see worker/index.ts). */
+async function submitInquiry(_prev: InquiryState, formData: FormData): Promise<InquiryState> {
+  const body: Record<string, string> = {}
+  formData.forEach((value, key) => {
+    if (typeof value === 'string') body[key] = value
+  })
+  try {
+    const res = await fetch('/api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    const data = (await res.json().catch((): null => null)) as InquiryState | null
+    if (data && typeof data.ok === 'boolean') return data
+    return { ok: false, message: '系統忙碌中，請稍後再試或直接來電。' }
+  } catch {
+    return { ok: false, message: '網路連線異常，請稍後再試或直接來電。' }
+  }
 }
 
 type Props = {
@@ -77,6 +96,7 @@ export function InquiryForm({ type, tour, defaultDate, defaultDestination }: Pro
     <form action={action} className="inquiry-form" noValidate>
       <input type="hidden" name="type" value={type} />
       {tour && <input type="hidden" name="tour" value={tour.slug} />}
+      {tour && <input type="hidden" name="tourTitle" value={tour.title} />}
       {/* Honeypot for bots; hidden from people and assistive tech. */}
       <div className="hp" aria-hidden>
         <label>
@@ -100,7 +120,7 @@ export function InquiryForm({ type, tour, defaultDate, defaultDestination }: Pro
                 <select id="f-departureDate" name="departureDate" defaultValue={defaultDate ?? ''}>
                   <option value="">尚未決定</option>
                   {tour.departures.map((d) => (
-                    <option key={d.value} value={d.value}>
+                    <option key={d.value} value={d.value} data-date={d.value}>
                       {d.label}
                     </option>
                   ))}

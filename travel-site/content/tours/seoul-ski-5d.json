@@ -1,0 +1,92 @@
+{
+  "title": "首爾滑雪 5 日｜雪場教學・韓服體驗・明洞購物",
+  "productCode": "KSL05W",
+  "tourType": "group",
+  "featured": true,
+  "destinations": [
+    "seoul"
+  ],
+  "days": 5,
+  "nights": 4,
+  "departureCity": "桃園",
+  "airline": "大韓航空",
+  "minGroupSize": 16,
+  "summary": "專業教練中文滑雪教學，含雪具雪衣租借，再加上景福宮韓服體驗與明洞、弘大自由購物。",
+  "highlights": [
+    "中文滑雪教練 2 小時教學",
+    "景福宮韓服體驗",
+    "人參雞湯與韓式烤肉"
+  ],
+  "itinerary": [
+    {
+      "title": "桃園 → 仁川機場 → 首爾塔",
+      "breakfast": "敬請自理",
+      "lunch": "機上套餐",
+      "dinner": "韓式烤肉",
+      "hotel": "首爾樂天城市 或同級"
+    },
+    {
+      "title": "滑雪場一日（含教學與雪具）",
+      "breakfast": "飯店內",
+      "lunch": "雪場餐券",
+      "dinner": "部隊鍋",
+      "hotel": "雪場度假村 或同級"
+    },
+    {
+      "title": "南怡島 → 小法國村",
+      "breakfast": "飯店內",
+      "lunch": "春川辣炒雞",
+      "dinner": "人參雞湯",
+      "hotel": "首爾樂天城市 或同級"
+    },
+    {
+      "title": "景福宮韓服體驗 → 北村韓屋村 → 明洞",
+      "breakfast": "飯店內",
+      "lunch": "韓定食",
+      "dinner": "敬請自理",
+      "hotel": "首爾樂天城市 或同級"
+    },
+    {
+      "title": "弘大 → 仁川機場 → 桃園",
+      "breakfast": "飯店內",
+      "lunch": "敬請自理",
+      "dinner": "機上套餐"
+    }
+  ],
+  "departures": [
+    {
+      "date": "2027-01-10",
+      "status": "guaranteed",
+      "price": 29900,
+      "childPrice": 27900,
+      "singleSupplement": 6000,
+      "deposit": 8000,
+      "seats": 30,
+      "seatsLeft": 3
+    },
+    {
+      "date": "2027-01-24",
+      "status": "open",
+      "price": 28900,
+      "childPrice": 26900,
+      "singleSupplement": 6000,
+      "deposit": 8000,
+      "seats": 30,
+      "seatsLeft": 12
+    },
+    {
+      "date": "2027-02-07",
+      "status": "open",
+      "price": 27900,
+      "childPrice": 25900,
+      "singleSupplement": 6000,
+      "deposit": 8000,
+      "seats": 30,
+      "seatsLeft": 25
+    }
+  ],
+  "includes": "來回機票\n住宿、餐食、門票\n滑雪教學、雪具雪衣租借\n旅行業責任保險",
+  "excludes": "個人護照費用\n小費每人每日新台幣 300 元",
+  "notes": "本行程報價以 2 人一室為準，單人報名須補單人房差。\n護照效期需在回程日後 6 個月以上。\n如遇天候、交通或不可抗力因素，行程順序可能調整，以當地安排為準。\n報名後請於 3 日內繳交訂金，餘款請於出發前 14 日付清。",
+  "published": true
+}

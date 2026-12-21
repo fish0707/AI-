@@ -1,0 +1,105 @@
+{
+  "title": "冬季北海道 5 日｜札幌雪祭・小樽運河・旭山動物園・溫泉三泊",
+  "productCode": "JHK05A",
+  "tourType": "group",
+  "featured": true,
+  "destinations": [
+    "hokkaido"
+  ],
+  "days": 5,
+  "nights": 4,
+  "departureCity": "桃園",
+  "airline": "中華航空",
+  "minGroupSize": 16,
+  "summary": "冬季限定札幌雪祭與小樽運河燈之路，入住三晚溫泉飯店，品嚐帝王蟹與成吉思汗烤肉。",
+  "highlights": [
+    "札幌雪祭期間出發，欣賞大型冰雕",
+    "三晚溫泉飯店，享受露天風呂",
+    "旭山動物園企鵝散步",
+    "特別安排帝王蟹吃到飽"
+  ],
+  "itinerary": [
+    {
+      "title": "桃園 → 新千歲機場 → 支笏湖冰濤祭 → 溫泉飯店",
+      "description": "搭乘豪華客機飛往北海道，抵達後前往支笏湖欣賞冰濤祭，夜宿溫泉飯店。",
+      "breakfast": "敬請自理",
+      "lunch": "機上套餐",
+      "dinner": "飯店自助餐",
+      "hotel": "定山溪鶴雅休閒溫泉 或同級"
+    },
+    {
+      "title": "小樽運河 → 北一硝子 → 音樂盒堂 → 札幌雪祭",
+      "description": "漫步小樽運河與堺町通，晚間前往大通公園欣賞雪祭冰雕。",
+      "breakfast": "飯店內",
+      "lunch": "小樽壽司",
+      "dinner": "成吉思汗烤肉",
+      "hotel": "札幌京王廣場飯店 或同級"
+    },
+    {
+      "title": "旭山動物園 → 層雲峽冰瀑祭",
+      "description": "觀賞企鵝散步，晚間前往層雲峽欣賞冰瀑祭燈光。",
+      "breakfast": "飯店內",
+      "lunch": "旭川拉麵",
+      "dinner": "飯店自助餐",
+      "hotel": "層雲峽朝陽亭 或同級"
+    },
+    {
+      "title": "美瑛青池 → 白鬚瀑布 → 富良野 → 札幌",
+      "description": "冬季點燈的青池與白鬚瀑布，下午返回札幌自由購物。",
+      "breakfast": "飯店內",
+      "lunch": "富良野起司料理",
+      "dinner": "帝王蟹吃到飽",
+      "hotel": "札幌京王廣場飯店 或同級"
+    },
+    {
+      "title": "札幌 → 新千歲機場 → 桃園",
+      "description": "前往機場搭機返回台灣，結束美好旅程。",
+      "breakfast": "飯店內",
+      "lunch": "機上套餐",
+      "dinner": "敬請自理"
+    }
+  ],
+  "departures": [
+    {
+      "date": "2027-02-04",
+      "status": "guaranteed",
+      "price": 45900,
+      "childPrice": 42900,
+      "singleSupplement": 9000,
+      "deposit": 10000,
+      "seats": 32,
+      "seatsLeft": 4
+    },
+    {
+      "date": "2027-02-11",
+      "status": "open",
+      "price": 46900,
+      "childPrice": 43900,
+      "singleSupplement": 9000,
+      "deposit": 10000,
+      "seats": 32,
+      "seatsLeft": 18
+    },
+    {
+      "date": "2027-02-18",
+      "status": "waitlist",
+      "price": 47900,
+      "childPrice": 44900,
+      "singleSupplement": 9000,
+      "deposit": 10000,
+      "seats": 32,
+      "seatsLeft": 0
+    },
+    {
+      "date": "2027-02-25",
+      "status": "full",
+      "price": 46900,
+      "seats": 32,
+      "seatsLeft": 0
+    }
+  ],
+  "includes": "來回經濟艙機票及燃油附加費\n行程表所列住宿、餐食、門票及遊覽車\n機場稅、安檢費\n500 萬旅行業責任保險及 20 萬意外醫療險\n專業領隊全程服務",
+  "excludes": "個人護照費用\n領隊與司機小費每人每日新台幣 300 元\n個人消費與行李超重費\n單人房差",
+  "notes": "本行程報價以 2 人一室為準，單人報名須補單人房差。\n護照效期需在回程日後 6 個月以上。\n如遇天候、交通或不可抗力因素，行程順序可能調整，以當地安排為準。\n報名後請於 3 日內繳交訂金，餘款請於出發前 14 日付清。",
+  "published": true
+}

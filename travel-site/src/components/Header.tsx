@@ -1,7 +1,5 @@
 import Link from 'next/link'
-import type { SiteSetting } from '@/payload-types'
-import { MediaImage } from './MediaImage'
-import { asMedia } from '@/lib/media'
+import type { SiteSettings } from '@/lib/types'
 
 const nav = [
   { href: '/tours?type=group', label: '團體旅遊' },
@@ -12,13 +10,18 @@ const nav = [
   { href: '/inquiry?type=contact', label: '聯絡我們' },
 ]
 
-export function Header({ settings }: { settings: SiteSetting }) {
-  const logo = asMedia(settings.logo)
+export function Header({ settings }: { settings: SiteSettings }) {
   return (
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label={`${settings.brandName} 首頁`}>
-          {logo?.url ? <MediaImage media={logo} className="brand-logo" priority /> : <span className="brand-mark" aria-hidden>✈</span>}
+          {settings.logo ? (
+            <img className="brand-logo" src={settings.logo} alt="" />
+          ) : (
+            <span className="brand-mark" aria-hidden>
+              ✈
+            </span>
+          )}
           <span className="brand-name">{settings.brandName}</span>
         </Link>
         <nav className="main-nav" aria-label="主選單">

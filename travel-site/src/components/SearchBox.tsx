@@ -1,4 +1,4 @@
-import type { Destination } from '@/payload-types'
+import type { Destination } from '@/lib/types'
 import { regions } from '@/lib/options'
 
 const nextMonths = (count: number) => {
@@ -32,7 +32,7 @@ export function SearchBox({
             return (
               <optgroup key={r.value} label={r.label}>
                 {items.map((d) => (
-                  <option key={d.id} value={d.slug ?? ''}>
+                  <option key={d.slug} value={d.slug}>
                     {d.name}
                   </option>
                 ))}

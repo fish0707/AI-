@@ -1,0 +1,39 @@
+{
+  "title": "企業員工旅遊｜沖繩 4 日 包團範例行程",
+  "productCode": "COK04C",
+  "tourType": "custom",
+  "featured": false,
+  "destinations": [
+    "okinawa"
+  ],
+  "days": 4,
+  "nights": 3,
+  "departureCity": "桃園",
+  "priceFrom": 21900,
+  "minGroupSize": 20,
+  "summary": "20 人以上即可包團，可安排尾牙晚宴、團隊活動與獎勵旅遊，行程、飯店與餐食皆可依預算調整。",
+  "highlights": [
+    "可安排包場晚宴與抽獎活動",
+    "美麗海水族館",
+    "可開立公司發票"
+  ],
+  "itinerary": [
+    {
+      "title": "桃園 → 那霸 → 國際通",
+      "description": "抵達後前往國際通，晚間安排迎賓晚宴。"
+    },
+    {
+      "title": "美麗海水族館 → 古宇利島",
+      "description": "可加購團隊體驗活動。"
+    },
+    {
+      "title": "萬座毛 → 美國村 → 公司晚宴",
+      "description": "晚間可安排包場晚宴與表演。"
+    },
+    {
+      "title": "首里城 → 那霸 → 桃園"
+    }
+  ],
+  "notes": "本行程為範例，實際行程、價格依人數、日期與需求報價。",
+  "published": true
+}

@@ -17,6 +17,7 @@ const optionalCount = z
 export const inquirySchema = z.object({
   type: z.enum(['tour', 'custom', 'contact']),
   tour: optionalText(200),
+  tourTitle: optionalText(200),
   departureDate: z
     .string()
     .optional()

@@ -1,18 +1,17 @@
 const weekdays = ['日', '一', '二', '三', '四', '五', '六']
 
-/** Dates are stored as UTC midnight of the chosen day; render them in Taiwan time. */
-const toTaipei = (value: string): Date => new Date(new Date(value).getTime() + 8 * 3600 * 1000)
+/** Dates are stored as YYYY-MM-DD (Taiwan calendar days). */
+const parts = (value: string) => value.slice(0, 10).split('-').map(Number)
 
 export const formatDate = (value?: string | null, withWeekday = false): string => {
   if (!value) return ''
-  const d = toTaipei(value)
-  const text = `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}`
-  return withWeekday ? `${text}（${weekdays[d.getUTCDay()]}）` : text
+  const [y, m, d] = parts(value)
+  const text = `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`
+  return withWeekday ? `${text}（${weekdays[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}）` : text
 }
-
-export const isoDay = (value?: string | null): string => (value ? toTaipei(value).toISOString().slice(0, 10) : '')
 
 export const formatPrice = (value?: number | null): string =>
   typeof value === 'number' ? `NT$${value.toLocaleString('en-US')}` : ''
 
-export const todayIso = (): string => toTaipei(new Date().toISOString()).toISOString().slice(0, 10)
+/** Today's date in Taiwan as YYYY-MM-DD. */
+export const todayIso = (): string => new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10)

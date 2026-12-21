@@ -1,0 +1,300 @@
+# Sveltia CMS configuration — https://sveltiacms.app/
+# 編輯內容後按「儲存」會直接 commit 到 GitHub，Cloudflare 會自動重新建置網站（約 1–3 分鐘）。
+
+backend:
+  name: github
+  repo: fish0707/AI- # 換成業主專屬 repo 後請修改
+  branch: main
+  root_dir: travel-site # repo 只放本網站時可刪除此行
+  auth_methods: [token]
+  commit_messages:
+    create: '新增 {{collection}}「{{slug}}」'
+    update: '更新 {{collection}}「{{slug}}」'
+    delete: '刪除 {{collection}}「{{slug}}」'
+    uploadMedia: '上傳圖片 {{path}}'
+    deleteMedia: '刪除圖片 {{path}}'
+
+app_title: 網站內容管理
+media_folder: public/uploads
+public_folder: /uploads
+
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+output:
+  omit_empty_optional_fields: true
+
+editor:
+  preview: false
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+singletons:
+  - name: settings
+    label: 網站設定（品牌／公司資料）
+    file: content/settings.json
+    format: json
+    fields:
+      - { name: brandName, label: 品牌名稱, widget: string }
+      - { name: tagline, label: 標語, widget: string, required: false }
+      - { name: logo, label: Logo, widget: image, required: false, hint: 建議使用橫式、透明背景 PNG 或 SVG }
+      - { name: primaryColor, label: 主色, widget: color, required: false }
+      - { name: accentColor, label: 強調色（按鈕）, widget: color, required: false }
+      - { name: brandStory, label: 品牌故事（首頁）, widget: text, required: false }
+      - { name: brandImage, label: 品牌故事圖片, widget: image, required: false }
+      - { name: defaultDescription, label: 網站預設描述（SEO）, widget: text, required: false }
+      - { name: companyName, label: 公司全名, widget: string }
+      - { name: licenseNo, label: 旅行業執照字號, widget: string, required: false, hint: 例：交觀甲字第0000號 }
+      - { name: qualityAssuranceNo, label: 品保協會會員編號, widget: string, required: false }
+      - { name: taxId, label: 統一編號, widget: string, required: false }
+      - { name: representative, label: 代表人, widget: string, required: false }
+      - { name: contactPerson, label: 聯絡人, widget: string, required: false }
+      - { name: insurance, label: 履約保證／責任保險說明, widget: text, required: false }
+      - { name: phone, label: 電話, widget: string, required: false }
+      - { name: fax, label: 傳真, widget: string, required: false }
+      - { name: email, label: Email, widget: string, required: false }
+      - { name: address, label: 地址, widget: string, required: false }
+      - { name: businessHours, label: 營業時間, widget: string, required: false }
+      - { name: lineUrl, label: LINE 官方帳號連結, widget: string, required: false }
+      - { name: facebookUrl, label: Facebook 連結, widget: string, required: false }
+      - { name: instagramUrl, label: Instagram 連結, widget: string, required: false }
+      - name: notifyEmails
+        label: 新詢問通知 Email
+        widget: string
+        required: false
+        hint: 多個以逗號分隔。需另外設定 Resend 金鑰才會寄出。
+
+  - name: homepage
+    label: 首頁
+    file: content/homepage.json
+    format: json
+    fields:
+      - name: slides
+        label: 輪播大圖
+        label_singular: 輪播
+        widget: list
+        summary: '{{fields.title}}'
+        fields:
+          - { name: image, label: 圖片, widget: image, required: false, hint: 建議 1920×800 }
+          - { name: title, label: 標題, widget: string }
+          - { name: subtitle, label: 副標, widget: string, required: false }
+          - { name: link, label: 連結, widget: string, required: false, hint: '例：/tours?destination=hokkaido' }
+      - name: featuredTours
+        label: 首頁精選行程（未選則顯示標記「精選」的行程）
+        widget: relation
+        collection: tours
+        value_field: '{{slug}}'
+        search_fields: [title, productCode]
+        display_fields: [title]
+        multiple: true
+        required: false
+      - name: promises
+        label: 服務承諾
+        label_singular: 承諾
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+          - { name: title, label: 標題, widget: string }
+          - { name: text, label: 說明, widget: text, required: false }
+
+collections:
+  - name: tours
+    label: 行程
+    label_singular: 行程
+    folder: content/tours
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug:
+      editable: [create]
+      hint: 網址代稱，建立後不可更改，例：hokkaido-winter-5d（只能用小寫英文、數字與 -）
+      pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 只能使用小寫英文、數字與連字號 -]
+    summary: '{{title}}（{{productCode}}）'
+    sortable_fields: [title, productCode, days]
+    view_filters:
+      - { label: 團體旅遊, field: tourType, pattern: group }
+      - { label: 客製包團, field: tourType, pattern: custom }
+      - { label: 精選合作行程, field: tourType, pattern: partner }
+      - { label: 自由行, field: tourType, pattern: fit }
+      - { label: 未上架, field: published, pattern: false }
+    fields:
+      - { name: title, label: 行程名稱, widget: string }
+      - { name: published, label: 上架, widget: boolean, default: true }
+      - { name: featured, label: 首頁精選, widget: boolean, default: false, required: false }
+      - { name: productCode, label: 產品編號, widget: string, required: false }
+      - name: tourType
+        label: 行程類型
+        widget: select
+        default: group
+        options:
+          - { label: 團體旅遊, value: group }
+          - { label: 客製包團, value: custom }
+          - { label: 精選合作行程（代售同業）, value: partner }
+          - { label: 自由行, value: fit }
+      - name: partnerName
+        label: 合作同業名稱（內部備註，不會顯示在網站）
+        widget: string
+        required: false
+      - name: destinations
+        label: 目的地
+        widget: relation
+        collection: destinations
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+      - { name: days, label: 天數, widget: number, value_type: int, min: 1 }
+      - { name: nights, label: 晚數, widget: number, value_type: int, required: false }
+      - { name: departureCity, label: 出發地, widget: string, required: false, default: 桃園 }
+      - { name: airline, label: 航空公司, widget: string, required: false }
+      - { name: minGroupSize, label: 成團人數, widget: number, value_type: int, required: false }
+      - { name: heroImage, label: 主圖, widget: image, required: false }
+      - { name: gallery, label: 相簿, widget: image, multiple: true, required: false }
+      - { name: summary, label: 行程摘要, widget: text, required: false }
+      - name: highlights
+        label: 行程特色
+        label_singular: 特色
+        widget: list
+        required: false
+        field: { name: item, label: 特色, widget: string }
+      - name: departures
+        label: 出發日期與價格
+        label_singular: 梯次
+        widget: list
+        required: false
+        summary: '{{fields.date}}｜{{fields.price}} 元'
+        fields:
+          - { name: date, label: 出發日, widget: datetime, type: date }
+          - name: status
+            label: 狀態
+            widget: select
+            default: open
+            options:
+              - { label: 報名中, value: open }
+              - { label: 保證出團, value: guaranteed }
+              - { label: 候補, value: waitlist }
+              - { label: 額滿, value: full }
+              - { label: 取消, value: cancelled }
+          - { name: price, label: 售價（大人）, widget: number, value_type: int }
+          - { name: childPrice, label: 小孩價, widget: number, value_type: int, required: false }
+          - { name: singleSupplement, label: 單人房差, widget: number, value_type: int, required: false }
+          - { name: deposit, label: 訂金, widget: number, value_type: int, required: false }
+          - { name: seats, label: 總機位, widget: number, value_type: int, required: false }
+          - { name: seatsLeft, label: 剩餘機位, widget: number, value_type: int, required: false }
+          - { name: note, label: 備註, widget: string, required: false }
+      - name: itinerary
+        label: 每日行程
+        label_singular: 天
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+          - { name: title, label: 標題, widget: string }
+          - { name: description, label: 說明, widget: text, required: false }
+          - { name: breakfast, label: 早餐, widget: string, required: false }
+          - { name: lunch, label: 午餐, widget: string, required: false }
+          - { name: dinner, label: 晚餐, widget: string, required: false }
+          - { name: hotel, label: 住宿, widget: string, required: false }
+      - { name: includes, label: 費用包含, widget: text, required: false }
+      - { name: excludes, label: 費用不含, widget: text, required: false }
+      - { name: notes, label: 注意事項, widget: text, required: false }
+      - { name: pdf, label: 行程 PDF, widget: file, required: false }
+      - { name: seoTitle, label: SEO 標題, widget: string, required: false }
+      - { name: seoDescription, label: SEO 描述, widget: text, required: false }
+
+  - name: destinations
+    label: 目的地
+    label_singular: 目的地
+    folder: content/destinations
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug:
+      editable: [create]
+      hint: 網址代稱，建立後不可更改，例：hokkaido-winter-5d（只能用小寫英文、數字與 -）
+      pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 只能使用小寫英文、數字與連字號 -]
+    summary: '{{name}}'
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: 名稱, widget: string }
+      - name: region
+        label: 地區
+        widget: select
+        options:
+          - { label: 台灣, value: taiwan }
+          - { label: 日本, value: japan }
+          - { label: 韓國, value: korea }
+          - { label: 東南亞, value: sea }
+          - { label: 港澳大陸, value: china }
+          - { label: 歐洲, value: europe }
+          - { label: 美洲, value: america }
+          - { label: 紐澳, value: oceania }
+          - { label: 其他, value: other }
+      - { name: order, label: 排序（數字小的在前）, widget: number, value_type: int, default: 100, required: false }
+      - { name: heroImage, label: 圖片, widget: image, required: false }
+      - { name: intro, label: 簡介, widget: text, required: false }
+
+  - name: articles
+    label: 旅遊文章
+    label_singular: 文章
+    folder: content/articles
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug:
+      editable: [create]
+      hint: 網址代稱，建立後不可更改，例：hokkaido-winter-5d（只能用小寫英文、數字與 -）
+      pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 只能使用小寫英文、數字與連字號 -]
+    summary: '{{publishedAt}}｜{{title}}'
+    sortable_fields: [publishedAt, title]
+    fields:
+      - { name: title, label: 標題, widget: string }
+      - { name: published, label: 發布, widget: boolean, default: true }
+      - { name: publishedAt, label: 發布日期, widget: datetime, type: date }
+      - { name: cover, label: 封面圖, widget: image, required: false }
+      - { name: excerpt, label: 摘要, widget: text, required: false }
+      - name: destinations
+        label: 相關目的地
+        widget: relation
+        collection: destinations
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+      - { name: body, label: 內文, widget: markdown, required: false }
+      - { name: seoTitle, label: SEO 標題, widget: string, required: false }
+      - { name: seoDescription, label: SEO 描述, widget: text, required: false }
+
+  - name: pages
+    label: 資訊頁（關於我們、條款）
+    label_singular: 頁面
+    folder: content/pages
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug:
+      editable: [create]
+      hint: 網址代稱，建立後不可更改，例：hokkaido-winter-5d（只能用小寫英文、數字與 -）
+      pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 只能使用小寫英文、數字與連字號 -]
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: 標題, widget: string }
+      - { name: published, label: 發布, widget: boolean, default: true }
+      - { name: showInFooter, label: 顯示在頁尾, widget: boolean, default: true, required: false }
+      - { name: order, label: 排序, widget: number, value_type: int, default: 100, required: false }
+      - { name: body, label: 內容, widget: markdown, required: false }

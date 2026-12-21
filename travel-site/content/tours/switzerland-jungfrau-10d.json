@@ -1,0 +1,112 @@
+{
+  "title": "瑞士少女峰 10 日｜冰河列車・馬特洪峰・琉森湖遊船",
+  "productCode": "ECH10P",
+  "tourType": "partner",
+  "partnerName": "（範例）合作旅行社",
+  "featured": true,
+  "destinations": [
+    "switzerland"
+  ],
+  "days": 10,
+  "nights": 8,
+  "departureCity": "桃園",
+  "airline": "阿聯酋航空",
+  "minGroupSize": 16,
+  "summary": "搭乘冰河列車橫越阿爾卑斯山，登上少女峰與葛內拱特觀景台，眺望馬特洪峰。",
+  "highlights": [
+    "冰河列車全景車廂",
+    "少女峰、葛內拱特雙登山",
+    "琉森湖遊船"
+  ],
+  "itinerary": [
+    {
+      "title": "桃園 → 杜拜 → 蘇黎世",
+      "dinner": "機上套餐"
+    },
+    {
+      "title": "蘇黎世 → 萊茵瀑布 → 琉森",
+      "breakfast": "機上",
+      "lunch": "瑞士料理",
+      "dinner": "飯店內",
+      "hotel": "琉森 4 星 或同級"
+    },
+    {
+      "title": "琉森湖遊船 → 鐵力士山",
+      "breakfast": "飯店內",
+      "lunch": "山頂餐廳",
+      "dinner": "起司火鍋",
+      "hotel": "琉森 4 星 或同級"
+    },
+    {
+      "title": "茵特拉肯 → 少女峰",
+      "breakfast": "飯店內",
+      "lunch": "山頂餐廳",
+      "dinner": "飯店內",
+      "hotel": "茵特拉肯 4 星 或同級"
+    },
+    {
+      "title": "策馬特 → 葛內拱特觀景台",
+      "breakfast": "飯店內",
+      "lunch": "山上餐廳",
+      "dinner": "飯店內",
+      "hotel": "策馬特 4 星 或同級"
+    },
+    {
+      "title": "冰河列車 → 聖摩里茲",
+      "breakfast": "飯店內",
+      "lunch": "列車上",
+      "dinner": "飯店內",
+      "hotel": "聖摩里茲 4 星 或同級"
+    },
+    {
+      "title": "伯連納快車 → 盧加諾",
+      "breakfast": "飯店內",
+      "lunch": "義式料理",
+      "dinner": "飯店內",
+      "hotel": "盧加諾 4 星 或同級"
+    },
+    {
+      "title": "盧加諾 → 伯恩舊城",
+      "breakfast": "飯店內",
+      "lunch": "瑞士料理",
+      "dinner": "飯店內",
+      "hotel": "伯恩 4 星 或同級"
+    },
+    {
+      "title": "蘇黎世 → 杜拜",
+      "breakfast": "飯店內",
+      "lunch": "敬請自理",
+      "dinner": "機上套餐"
+    },
+    {
+      "title": "杜拜 → 桃園",
+      "breakfast": "機上"
+    }
+  ],
+  "departures": [
+    {
+      "date": "2027-04-20",
+      "status": "open",
+      "price": 168000,
+      "childPrice": 158000,
+      "singleSupplement": 32000,
+      "deposit": 30000,
+      "seats": 26,
+      "seatsLeft": 20
+    },
+    {
+      "date": "2027-05-25",
+      "status": "open",
+      "price": 172000,
+      "childPrice": 162000,
+      "singleSupplement": 32000,
+      "deposit": 30000,
+      "seats": 26,
+      "seatsLeft": 26
+    }
+  ],
+  "includes": "來回經濟艙機票\n行程表所列住宿、餐食、門票、火車票\n歐洲申根旅遊保險",
+  "excludes": "個人護照費用\n小費每人每日歐元 12 元",
+  "notes": "本行程報價以 2 人一室為準，單人報名須補單人房差。\n護照效期需在回程日後 6 個月以上。\n如遇天候、交通或不可抗力因素，行程順序可能調整，以當地安排為準。\n報名後請於 3 日內繳交訂金，餘款請於出發前 14 日付清。",
+  "published": true
+}

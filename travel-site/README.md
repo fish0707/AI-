@@ -1,118 +1,122 @@
-# 旅行社官方網站
+# 旅行社官方網站（免費方案）
 
-前台展示站加後台內容管理系統（CMS）。旅客可以瀏覽行程、看團期與價格、送出報名或客製包團需求；業主在後台自行管理行程、團期、文章、公司資訊和詢問單。
+前台展示站＋內容後台＋詢問單，部署在 **Cloudflare Workers 免費方案**，不需要每月付費。
 
-- **前台**：Next.js 16（伺服器端渲染，對 SEO 友善）
-- **後台**：Payload CMS 3（中文介面，網址 `/admin`）
-- **主機**：Cloudflare Workers，資料庫 D1，圖片與 PDF 存在 R2
+| 部分 | 做法 | 費用 |
+| --- | --- | --- |
+| 網站頁面 | Next.js 靜態輸出（`out/`），由 Workers Static Assets 提供 | 免費、不計流量 |
+| 內容後台 `/admin` | [Sveltia CMS](https://sveltiacms.app/)：編輯 `content/` 的 JSON 檔，儲存時 commit 到 GitHub | 免費 |
+| 自動更新網站 | Cloudflare Workers Builds：GitHub 有新 commit 就重新建置部署 | 免費額度內 |
+| 詢問單 | Worker `POST /api/inquiry` 存進 D1（SQLite） | 免費額度內 |
+| 查看詢問單 | `/staff/inquiries`（密碼保護），可下載 Excel（CSV） | 免費 |
 
-> 第一版不含線上付款。旅客送出報名後由業務聯繫收款。之後要加綠界金流時，可以沿用同一套架構。
+> 免費方案的 Worker 單次請求 CPU 10ms、每日 10 萬次請求；這個 Worker 只處理表單與員工頁，一般旅行社流量遠低於此。網頁本身走靜態檔案，不算請求數。
 
 ## 功能
 
-| 區塊 | 內容 |
-|---|---|
-| 首頁 | 主視覺輪播、行程搜尋、四種商品分類、精選行程、熱門目的地、品牌故事、服務特色、客製包團入口、旅遊誌 |
-| 行程列表 `/tours` | 依類型、區域、目的地、出發月份、天數、關鍵字篩選；依出發日或價格排序；分頁 |
-| 行程詳情 `/tours/[slug]` | 特色、團期表（狀態、剩餘位數、大人／兒童價、單人房差、訂金）、每日行程、費用包含與不含、注意事項、PDF、相關行程；手機版底部固定報名列 |
-| 報名與詢問 `/inquiry` | 從團期帶入日期；表單驗證、個資同意紀錄、防機器人（honeypot、同 IP 限流，可選 Cloudflare Turnstile） |
-| 客製包團 `/custom` | 目的地、時間、天數、預算、人數、公司名稱 |
-| 其他 | 目的地、旅遊誌、靜態頁（關於我們、隱私權、定型化契約、取消退費）、sitemap.xml、robots.txt、結構化資料（TravelAgency、TouristTrip、Offer、Breadcrumb） |
-| 後台 | 行程、目的地、詢問單（狀態、負責業務、內部備註）、文章、靜態頁、圖片、帳號；公司與網站設定（品牌色、Logo、執照字號、品保編號、聯絡方式、社群）；首頁設定 |
+- 首頁：輪播、搜尋（目的地／月份／關鍵字）、四種商品入口、精選行程、熱門目的地、品牌故事、服務承諾、旅遊誌
+- 行程列表 `/tours`：依類型、目的地、地區、出發月份、天數、關鍵字篩選，排序與分頁（網址可分享）
+- 行程頁：特色、梯次價格與機位、每日行程、費用包含／不含、注意事項、PDF、TouristTrip 結構化資料（SEO）
+- 報名詢問 `/inquiry`、客製包團 `/custom`：表單驗證、防機器人（honeypot、同 IP 10 分鐘 5 次、可選 Turnstile）、個資同意
+- 新詢問通知：Email（Resend）與 LINE 官方帳號推播，皆為選用
+- 品牌設定：品牌名、Logo、主色／強調色、品牌故事，全站自動套用
+- 旅行業法規資訊：執照字號、品保會員編號、履約保證保險、定型化契約與個資告知頁
+- 已過期的出發日會在瀏覽器端自動隱藏（網站不用每天重建）
 
-### 後台角色
-
-| 角色 | 可以做的事 |
-|---|---|
-| 管理員 | 全部，包含建立帳號與刪除詢問單 |
-| 內容編輯 | 行程、目的地、文章、頁面、網站設定 |
-| 業務 | 查看與處理詢問單 |
-
-### 四種商品類型
-`團體旅遊`、`自由行`、`客製包團`、`精選合作行程`（代售同業團）。代售時可在後台填「合作旅行社」，這個欄位只有後台看得到，不會出現在前台或 API。
-
-## 本機開發
-
-需要 Node.js 22 以上。
-
-```bash
-npm install
-cp .env.example .env              # 填入 PAYLOAD_SECRET（可用 openssl rand -hex 32 產生）
-npm run migrate                   # 在本機 D1 建立資料表
-SEED_ADMIN_PASSWORD=自訂密碼 npm run seed   # 匯入範例資料與管理員 admin@example.com
-npm run dev                       # http://localhost:3000，後台 http://localhost:3000/admin
-```
-
-修改資料結構（`src/collections`、`src/globals`）之後：
-
-```bash
-npx payload migrate:create 說明名稱   # 例：add_tour_video
-npm run migrate
-npm run generate:types
-```
-
-本專案關閉了開發模式的自動同步資料表（`push: false`），本機和正式環境一律用 migration 更新，避免兩邊結構不一致。
-
-## 部署到 Cloudflare
-
-**需要 Workers 付費方案（每月 US$5）**，因為 Payload 打包後超過免費方案的 Worker 大小上限。
-
-1. 登入 Cloudflare
-   ```bash
-   npx wrangler login
-   ```
-2. 建立資料庫與儲存空間
-   ```bash
-   npx wrangler d1 create travel-site
-   npx wrangler r2 bucket create travel-site-media
-   ```
-   把第一個指令回傳的 `database_id` 填進 `wrangler.jsonc` 的 `d1_databases[0].database_id`。
-3. 設定密鑰
-   ```bash
-   npx wrangler secret put PAYLOAD_SECRET     # 一組長亂數，與本機不同
-   ```
-4. 設定網址：在 `wrangler.jsonc` 加入
-   ```jsonc
-   "vars": { "NEXT_PUBLIC_SITE_URL": "https://www.你的網域.com.tw" }
-   ```
-   建置時也需要這個值，請同時寫進 `.env`。
-5. 部署（會先執行資料庫 migration 再上傳程式）
-   ```bash
-   npm run deploy
-   ```
-6. 開啟 `https://你的網址/admin` 建立第一個管理員帳號。正式環境不要執行 seed。
-7. 在 Cloudflare 後台 Workers → travel-site → Settings → Domains 綁定自訂網域。
-
-### 選用功能
-
-| 功能 | 設定 |
-|---|---|
-| 防機器人 Turnstile | 在 Cloudflare 建立 Turnstile 網站。`NEXT_PUBLIC_TURNSTILE_SITE_KEY` 寫進 `.env`（建置時使用），`TURNSTILE_SECRET_KEY` 用 `wrangler secret put` 設定 |
-| 新詢問單 Email 通知 | 申請 [Resend](https://resend.com) 並驗證寄件網域，設定 `RESEND_API_KEY`（secret）與 `NOTIFY_FROM_EMAIL`（vars），收件人在後台「公司與網站設定 → 通知」填寫 |
-| 新詢問單 LINE 通知 | 建立 LINE 官方帳號的 Messaging API channel，設定 `LINE_CHANNEL_ACCESS_TOKEN`（secret），以及 `LINE_NOTIFY_TO`（接收通知的使用者或群組 ID） |
-
-沒有設定的通知管道會自動略過，不影響表單送出。
-
-## 上線前業主要提供或確認
-
-- [ ] 公司全名、旅行業執照字號（交觀甲／乙字第○○號）、品保協會會員編號、統一編號、代表人
-- [ ] 履約保證保險與責任保險的保額與保險公司
-- [ ] Logo、品牌主色與強調色、品牌故事、品牌形象照
-- [ ] 電話、傳真、Email、地址、營業時間、LINE 官方帳號、Facebook、Instagram
-- [ ] 行程資料與照片（照片建議寬 1600px 以上、JPG 或 WebP）
-- [ ] 審閱「個人資料蒐集告知事項」「旅遊定型化契約」「取消與退費規定」三頁，seed 匯入的只是草稿
-- [ ] 網域名稱，並將 DNS 轉到 Cloudflare
+四種商品類型：團體旅遊（`group`）、客製包團（`custom`）、精選合作行程／代售同業（`partner`，同業名稱只存在後台不會顯示）、自由行（`fit`）。
 
 ## 專案結構
 
 ```
-src/
-  app/(frontend)/     前台頁面、樣式、表單 server action
-  app/(payload)/      後台與 API（Payload 自動產生）
-  collections/        資料表：Tours、Destinations、Inquiries、Articles、Pages、Media、Users
-  globals/            網站設定、首頁設定
-  components/         前台元件
-  lib/                資料存取、格式化、表單驗證、通知
-  migrations/         資料庫 migration
-  seed/               範例資料
+content/              網站內容（JSON），由 /admin 編輯
+  settings.json       品牌與公司資料
+  homepage.json       首頁輪播、精選行程、服務承諾
+  tours/ destinations/ articles/ pages/   每個檔案一筆，檔名就是網址
+public/admin/         Sveltia CMS（index.html、config.yml）
+public/uploads/       後台上傳的圖片（自動轉 WebP）
+src/app/              Next.js 頁面（全部靜態輸出）
+src/lib/content.ts    讀取 content/ 的函式
+worker/index.ts       Cloudflare Worker：詢問單 API 與員工頁
+migrations/           D1 資料表
+wrangler.jsonc        Cloudflare 設定
 ```
+
+## 本機開發
+
+```bash
+npm install
+npm run dev                      # http://localhost:3000 （只有頁面，表單送不出）
+
+# 要測表單與員工頁：
+cp .dev.vars.example .dev.vars   # 設定 STAFF_PASSWORD
+npm run db:migrate:local
+npm run preview                  # 建置後以 wrangler dev 執行 http://localhost:8787
+npm run typecheck
+```
+
+## 部署到 Cloudflare（第一次）
+
+### 1. 建立 API Token（給命令列用）
+
+Cloudflare 後台 → 右上頭像 → My Profile → API Tokens → **Create Token** → 選「Edit Cloudflare Workers」範本，
+再加一列權限 **Account → D1 → Edit**，Account Resources 選這個網站的帳號。
+
+### 2. 建立資料庫與密碼
+
+```bash
+export CLOUDFLARE_API_TOKEN=...            # 上一步的 Token
+npx wrangler d1 create travel-site         # 把輸出的 database_id 填進 wrangler.jsonc
+npm run db:migrate:remote                  # 建立 inquiries 資料表
+npx wrangler secret put STAFF_PASSWORD     # 員工頁密碼（也可部署後在後台設定）
+```
+
+### 3. 第一次部署
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://travel-site.<帳號子網域>.workers.dev npm run build
+npx wrangler deploy
+```
+
+### 4. 設定自動部署（內容改了網站自動更新）
+
+Cloudflare 後台 → Workers & Pages → travel-site → Settings → **Builds** → Connect 到 GitHub repo：
+
+| 欄位 | 值 |
+| --- | --- |
+| Root directory | `travel-site`（repo 只放本網站時留空） |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variables | `NEXT_PUBLIC_SITE_URL` = 正式網址；有用 Turnstile 再加 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` |
+
+之後在 `/admin` 按儲存 → GitHub 出現 commit → Cloudflare 自動建置，約 1–3 分鐘後網站更新。
+
+### 5. 內容後台登入
+
+1. 修改 `public/admin/config.yml` 的 `repo`、`branch`（以及 `root_dir`）指向實際的 GitHub repo。
+2. 編輯者需有該 repo 的寫入權限，到 GitHub → Settings → Developer settings → **Fine-grained personal access tokens**
+   建立 Token：只選這個 repo，權限 **Contents: Read and write**。
+3. 打開 `https://網址/admin/` →「使用存取權杖登入」→ 貼上 Token。Token 只存在該瀏覽器。
+
+### 選用功能（都用 `wrangler secret put` 設定）
+
+| 功能 | 設定 |
+| --- | --- |
+| Turnstile 防機器人 | 建置變數 `NEXT_PUBLIC_TURNSTILE_SITE_KEY`＋secret `TURNSTILE_SECRET_KEY` |
+| Email 通知 | `RESEND_API_KEY`、`NOTIFY_FROM_EMAIL`（需驗證網域）；收件人在後台「網站設定 → 新詢問通知 Email」 |
+| LINE 通知 | `LINE_CHANNEL_ACCESS_TOKEN`、`LINE_NOTIFY_TO`（使用者或群組 ID）。LINE Notify 已停止服務，改用 Messaging API |
+| 自訂網域 | Workers → travel-site → Settings → Domains & Routes，並把建置變數 `NEXT_PUBLIC_SITE_URL` 改成新網址 |
+
+## 查看詢問單
+
+`https://網址/staff/inquiries`，帳號任意、密碼為 `STAFF_PASSWORD`。顯示最新 1000 筆（台灣時間），
+可下載 CSV 用 Excel 開啟。進階查詢可在 Cloudflare 後台 → D1 → travel-site → Console 執行 SQL。
+
+## 上線前業主要提供或確認
+
+- [ ] Logo（橫式、透明背景）、品牌主色、品牌故事與照片
+- [ ] 公司全名、旅行業執照字號、品保會員編號、統一編號、代表人、聯絡人
+- [ ] 履約保證保險與責任保險的投保金額與保險公司
+- [ ] 電話、傳真、Email、地址、營業時間、LINE 官方帳號、Facebook／Instagram
+- [ ] 關於我們、個資告知、定型化契約、取消退費規定的正式內容（目前為範例）
+- [ ] 實際行程、出發日與價格、行程照片（請確認有使用權）
+- [ ] 正式網域（選用）

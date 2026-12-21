@@ -1,0 +1,99 @@
+{
+  "title": "京阪神賞櫻 6 日｜嵐山・清水寺・奈良公園・大阪城夜櫻",
+  "productCode": "JKS06S",
+  "tourType": "group",
+  "featured": true,
+  "destinations": [
+    "kansai"
+  ],
+  "days": 6,
+  "nights": 5,
+  "departureCity": "桃園",
+  "airline": "長榮航空",
+  "minGroupSize": 16,
+  "summary": "櫻花季出發，京都嵐山、清水寺、哲學之道、大阪城夜櫻一次走遍，含一晚溫泉會席料理。",
+  "highlights": [
+    "大阪城西之丸庭園夜櫻",
+    "嵐山小火車",
+    "一晚有馬溫泉會席料理"
+  ],
+  "itinerary": [
+    {
+      "title": "桃園 → 關西機場 → 臨空城 Outlet",
+      "breakfast": "敬請自理",
+      "lunch": "機上套餐",
+      "dinner": "日式燒肉",
+      "hotel": "關西機場日航 或同級"
+    },
+    {
+      "title": "奈良公園 → 東大寺 → 宇治平等院",
+      "breakfast": "飯店內",
+      "lunch": "奈良鄉土料理",
+      "dinner": "飯店自助餐",
+      "hotel": "京都翠嵐 或同級"
+    },
+    {
+      "title": "嵐山小火車 → 渡月橋 → 竹林小徑 → 金閣寺",
+      "breakfast": "飯店內",
+      "lunch": "湯豆腐料理",
+      "dinner": "京風會席",
+      "hotel": "京都翠嵐 或同級"
+    },
+    {
+      "title": "清水寺 → 二三年坂 → 哲學之道 → 有馬溫泉",
+      "breakfast": "飯店內",
+      "lunch": "京都拉麵",
+      "dinner": "溫泉會席料理",
+      "hotel": "有馬溫泉兵衛向陽閣 或同級"
+    },
+    {
+      "title": "神戶北野異人館 → 大阪城夜櫻 → 心齋橋",
+      "breakfast": "飯店內",
+      "lunch": "神戶牛排",
+      "dinner": "敬請自理",
+      "hotel": "大阪希爾頓 或同級"
+    },
+    {
+      "title": "大阪 → 關西機場 → 桃園",
+      "breakfast": "飯店內",
+      "lunch": "敬請自理",
+      "dinner": "機上套餐"
+    }
+  ],
+  "departures": [
+    {
+      "date": "2027-03-26",
+      "status": "open",
+      "price": 52900,
+      "childPrice": 49900,
+      "singleSupplement": 12000,
+      "deposit": 10000,
+      "seats": 30,
+      "seatsLeft": 22
+    },
+    {
+      "date": "2027-03-30",
+      "status": "open",
+      "price": 54900,
+      "childPrice": 51900,
+      "singleSupplement": 12000,
+      "deposit": 10000,
+      "seats": 30,
+      "seatsLeft": 26
+    },
+    {
+      "date": "2027-04-03",
+      "status": "open",
+      "price": 53900,
+      "childPrice": 50900,
+      "singleSupplement": 12000,
+      "deposit": 10000,
+      "seats": 30,
+      "seatsLeft": 30
+    }
+  ],
+  "includes": "來回經濟艙機票及燃油附加費\n行程表所列住宿、餐食、門票及遊覽車\n500 萬旅行業責任保險及 20 萬意外醫療險",
+  "excludes": "個人護照費用\n領隊與司機小費每人每日新台幣 300 元\n個人消費",
+  "notes": "本行程報價以 2 人一室為準，單人報名須補單人房差。\n護照效期需在回程日後 6 個月以上。\n如遇天候、交通或不可抗力因素，行程順序可能調整，以當地安排為準。\n報名後請於 3 日內繳交訂金，餘款請於出發前 14 日付清。",
+  "published": true
+}

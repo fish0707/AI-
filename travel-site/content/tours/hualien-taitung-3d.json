@@ -1,0 +1,66 @@
+{
+  "title": "花東縱谷 3 日｜太魯閣・鹿野高台熱氣球・池上伯朗大道",
+  "productCode": "THT03A",
+  "tourType": "group",
+  "featured": false,
+  "destinations": [
+    "hualien-taitung"
+  ],
+  "days": 3,
+  "nights": 2,
+  "departureCity": "台北車站",
+  "minGroupSize": 16,
+  "summary": "搭乘火車輕鬆往返，走訪太魯閣、池上伯朗大道，夏季加碼鹿野高台熱氣球。",
+  "highlights": [
+    "火車往返免開車",
+    "池上便當與米鄉"
+  ],
+  "itinerary": [
+    {
+      "title": "台北 → 花蓮 → 太魯閣國家公園",
+      "breakfast": "敬請自理",
+      "lunch": "原住民風味餐",
+      "dinner": "飯店自助餐",
+      "hotel": "花蓮翰品酒店 或同級"
+    },
+    {
+      "title": "花東縱谷 → 池上伯朗大道 → 知本溫泉",
+      "breakfast": "飯店內",
+      "lunch": "池上便當",
+      "dinner": "溫泉飯店",
+      "hotel": "知本老爺酒店 或同級"
+    },
+    {
+      "title": "鹿野高台 → 台東 → 台北",
+      "breakfast": "飯店內",
+      "lunch": "台東風味餐",
+      "dinner": "敬請自理"
+    }
+  ],
+  "departures": [
+    {
+      "date": "2027-01-02",
+      "status": "guaranteed",
+      "price": 12800,
+      "childPrice": 11800,
+      "singleSupplement": 3000,
+      "deposit": 3000,
+      "seats": 40,
+      "seatsLeft": 8
+    },
+    {
+      "date": "2027-01-16",
+      "status": "open",
+      "price": 12800,
+      "childPrice": 11800,
+      "singleSupplement": 3000,
+      "deposit": 3000,
+      "seats": 40,
+      "seatsLeft": 30
+    }
+  ],
+  "includes": "來回火車票\n住宿、餐食、門票、遊覽車\n旅行業責任保險",
+  "excludes": "個人消費\n小費",
+  "notes": "國內旅遊適用國內旅遊定型化契約。",
+  "published": true
+}

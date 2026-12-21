@@ -1,0 +1,7 @@
+# Local secrets for `wrangler dev` (copy to .dev.vars). In production use `wrangler secret put`.
+STAFF_PASSWORD=change-me
+# TURNSTILE_SECRET_KEY=
+# RESEND_API_KEY=
+# NOTIFY_FROM_EMAIL=
+# LINE_CHANNEL_ACCESS_TOKEN=
+# LINE_NOTIFY_TO=

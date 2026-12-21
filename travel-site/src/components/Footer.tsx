@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import type { Page, SiteSetting } from '@/payload-types'
+import type { Page, SiteSettings } from '@/lib/types'
 
 export function Footer({
   settings,
   pages,
 }: {
-  settings: SiteSetting
+  settings: SiteSettings
   pages: Pick<Page, 'title' | 'slug'>[]
 }) {
   const year = new Date().getFullYear()

@@ -1,4 +1,6 @@
-import type { Media } from '@/payload-types'
-
-export const asMedia = (value: unknown): Media | null =>
-  value && typeof value === 'object' && 'url' in value ? (value as Media) : null
+/** Builds an absolute URL for images in structured data and Open Graph tags. */
+export const absoluteUrl = (value?: string | null): string | undefined => {
+  if (!value) return undefined
+  if (/^https?:\/\//.test(value)) return value
+  return `${process.env.NEXT_PUBLIC_SITE_URL ?? ''}${value}`
+}

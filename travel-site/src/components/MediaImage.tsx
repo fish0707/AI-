@@ -1,21 +1,14 @@
-import type { Media } from '@/payload-types'
-import { asMedia } from '@/lib/media'
-
 type Props = {
-  media: unknown
+  src?: string | null
+  alt?: string
   fallbackLabel?: string
   className?: string
   priority?: boolean
-  sizes?: string
 }
 
-/**
- * Plain <img> on purpose: Next's image optimizer is not available on Workers without
- * extra setup. Without an uploaded image a branded placeholder keeps layouts intact.
- */
-export function MediaImage({ media, fallbackLabel, className, priority }: Props) {
-  const m: Media | null = asMedia(media)
-  if (!m?.url || m.mimeType === 'application/pdf') {
+/** Plain <img> (the site is a static export). Without an image a branded placeholder keeps layouts intact. */
+export function MediaImage({ src, alt, fallbackLabel, className, priority }: Props) {
+  if (!src) {
     return (
       <div className={`img-fallback ${className ?? ''}`} role="img" aria-label={fallbackLabel ?? ''}>
         <span>{fallbackLabel}</span>
@@ -25,10 +18,8 @@ export function MediaImage({ media, fallbackLabel, className, priority }: Props)
   return (
     <img
       className={className}
-      src={m.url}
-      alt={m.alt ?? ''}
-      width={m.width ?? undefined}
-      height={m.height ?? undefined}
+      src={src}
+      alt={alt ?? fallbackLabel ?? ''}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
       decoding="async"
