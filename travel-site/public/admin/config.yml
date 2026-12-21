@@ -4,7 +4,7 @@
 backend:
   name: github
   repo: fish0707/AI- # 換成業主專屬 repo 後請修改
-  branch: main
+  branch: claude/eager-curie-421v88 # 之後搬到業主專屬 repo 時改成 main
   root_dir: travel-site # repo 只放本網站時可刪除此行
   auth_methods: [token]
   commit_messages:
