@@ -18,7 +18,7 @@
       "binding": "DB",
       "database_name": "travel-site",
       // Replace with the id printed by `npx wrangler d1 create travel-site`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ce0077c5-f02f-47d4-997b-dffb16aaeff6",
       "migrations_dir": "migrations"
     }
   ],
