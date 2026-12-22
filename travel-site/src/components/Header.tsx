@@ -42,6 +42,11 @@ export function Header({ settings }: { settings: SiteSettings }) {
               LINE 諮詢
             </a>
           )}
+          {!settings.lineUrl && settings.messengerUrl && (
+            <a className="btn btn-messenger btn-sm" href={settings.messengerUrl} target="_blank" rel="noopener noreferrer">
+              Messenger 諮詢
+            </a>
+          )}
         </div>
         <details className="mobile-nav">
           <summary aria-label="開啟選單">

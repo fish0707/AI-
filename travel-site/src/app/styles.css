@@ -234,6 +234,16 @@ h3 {
   color: #fff;
 }
 
+.btn-messenger {
+  background: #0866ff;
+  color: #fff;
+}
+
+.btn-messenger:hover {
+  background: #0052d6;
+  color: #fff;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -859,7 +869,7 @@ textarea:focus {
 .brand-story-media {
   border-radius: var(--radius);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
 }
 
 .brand-story-media img,
@@ -1670,6 +1680,14 @@ textarea:focus {
   background: #05a648;
 }
 
+.messenger-float {
+  background: #0866ff;
+}
+
+.messenger-float:hover {
+  background: #0052d6;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .main-nav,
@@ -1809,8 +1827,13 @@ textarea:focus {
 }
 
 @media (max-width: 560px) {
-  .header-actions .btn-line {
+  .header-actions .btn-line,
+  .header-actions .btn-messenger {
     display: none;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
   }
 
   .category-grid,

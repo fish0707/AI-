@@ -13,8 +13,8 @@
       "image": "/uploads/slide-kansai.webp"
     },
     {
-      "title": "員工旅遊・企業包團",
-      "subtitle": "依人數與預算免費規劃",
+      "title": "員工旅遊・社團包車",
+      "subtitle": "自有遊覽車隊，行程與車輛一次搞定",
       "link": "/custom",
       "image": "/uploads/slide-okinawa.webp"
     }
@@ -34,7 +34,7 @@
     },
     {
       "title": "客製包團",
-      "text": "家族・企業・社團量身規劃",
+      "text": "家族・社團・企業，自有車隊量身規劃",
       "link": "/custom",
       "image": "/uploads/cat-custom.webp"
     },
@@ -45,5 +45,23 @@
       "image": "/uploads/cat-partner.webp"
     }
   ],
-  "ctaImage": "/uploads/cta.webp"
+  "ctaImage": "/uploads/cta.webp",
+  "promises": [
+    {
+      "title": "自有遊覽車隊",
+      "text": "國內旅遊與包車使用自家車輛與司機，安全、準時、好溝通。"
+    },
+    {
+      "title": "國內外團體旅遊",
+      "text": "國內走透透到海外團體行程，領隊全程帶領，安心出發。"
+    },
+    {
+      "title": "自由行量身規劃",
+      "text": "依您的天數、預算與喜好安排機票、住宿與交通。"
+    },
+    {
+      "title": "證照代辦",
+      "text": "台胞證、護照、簽證代辦，手續一次幫您處理。"
+    }
+  ]
 }

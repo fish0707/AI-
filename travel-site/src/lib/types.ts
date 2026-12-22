@@ -26,6 +26,7 @@ export type SiteSettings = {
   address?: string
   businessHours?: string
   lineUrl?: string
+  messengerUrl?: string
   facebookUrl?: string
   instagramUrl?: string
   notifyEmails?: string

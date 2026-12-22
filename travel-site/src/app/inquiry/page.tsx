@@ -49,6 +49,11 @@ export default function InquiryPage() {
           加 LINE 好友諮詢
         </a>
       )}
+      {settings.messengerUrl && (
+        <a className="btn btn-messenger" href={settings.messengerUrl} target="_blank" rel="noopener noreferrer">
+          Messenger 線上諮詢
+        </a>
+      )}
     </aside>
   )
 

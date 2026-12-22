@@ -62,6 +62,7 @@ export function Footer({
           </ul>
           <div className="footer-social">
             {settings.lineUrl && <a href={settings.lineUrl} target="_blank" rel="noopener noreferrer">LINE</a>}
+            {settings.messengerUrl && <a href={settings.messengerUrl} target="_blank" rel="noopener noreferrer">Messenger</a>}
             {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a>}
             {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>}
           </div>
