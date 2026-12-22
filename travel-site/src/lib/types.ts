@@ -45,6 +45,8 @@ export type Destination = {
   slug: string
   name: string
   region: string
+  /** Part of Taiwan (taiwanAreas); only for region 'taiwan'. */
+  area?: string
   heroImage?: Image
   intro?: string
   order?: number

@@ -3,5 +3,6 @@
   "region": "taiwan",
   "order": 80,
   "intro": "太魯閣、花東縱谷、熱氣球。",
-  "heroImage": "/uploads/dest-hualien.webp"
+  "heroImage": "/uploads/dest-hualien.webp",
+  "area": "east"
 }

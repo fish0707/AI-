@@ -255,7 +255,19 @@ collections:
           - { label: 歐洲, value: europe }
           - { label: 美洲, value: america }
           - { label: 紐澳, value: oceania }
+          - { label: 海島度假（關島、帛琉、馬爾地夫）, value: islands }
+          - { label: 中東・南亞・非洲, value: mideast }
           - { label: 其他, value: other }
+      - name: area
+        label: 國內分區（地區選「台灣」時請填）
+        widget: select
+        required: false
+        options:
+          - { label: 北部, value: north }
+          - { label: 中部, value: central }
+          - { label: 南部, value: south }
+          - { label: 東部, value: east }
+          - { label: 離島, value: offshore }
       - { name: order, label: 排序（數字小的在前）, widget: number, value_type: int, default: 100, required: false }
       - { name: heroImage, label: 圖片, widget: image, required: false }
       - { name: intro, label: 簡介, widget: text, required: false }

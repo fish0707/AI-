@@ -296,6 +296,7 @@ h3 {
 
 .main-nav a {
   padding: 8px 12px;
+  white-space: nowrap;
   border-radius: var(--radius-sm);
   text-decoration: none;
   color: var(--c-text);
@@ -495,12 +496,6 @@ h3 {
   box-shadow: var(--shadow-lg);
 }
 
-.search-box-compact {
-  box-shadow: none;
-  border: 1px solid var(--c-border);
-  margin-bottom: 24px;
-}
-
 .search-box label {
   display: flex;
   flex-direction: column;
@@ -532,6 +527,110 @@ textarea:focus {
 
 .search-box .btn {
   min-height: 44px;
+}
+
+/* Detailed search on the list pages */
+.tour-search {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 16px;
+  padding: 20px;
+  margin-bottom: 28px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-bg-tint);
+}
+
+.tour-search > label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--c-muted);
+  font-weight: 500;
+}
+
+.tour-search-keyword {
+  grid-column: span 3;
+}
+
+.tour-search input[type='date'] {
+  min-width: 0;
+  appearance: none;
+}
+
+.tour-search-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.tour-search-foot .btn {
+  margin-left: auto;
+}
+
+.tour-search .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.tour-search .check input {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+}
+
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.area-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: #fff;
+}
+
+.area-photo img,
+.area-photo .img-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.area-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgb(0 0 0 / 65%));
+}
+
+.area-photo strong {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.area-card p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 2px 0;
+  font-size: 0.92rem;
 }
 
 /* ---------- Categories ---------- */
@@ -1790,6 +1889,16 @@ textarea:focus {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .header-phone {
+    display: none;
+  }
+
+  .main-nav a {
+    padding: 8px;
+  }
+}
+
 @media (max-width: 1024px) {
   .main-nav,
   .header-phone {
@@ -1825,6 +1934,23 @@ textarea:focus {
 
   .search-box .btn {
     grid-column: 1 / -1;
+  }
+
+  .tour-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+  }
+
+  .tour-search-keyword {
+    grid-column: span 1;
+  }
+
+  .tour-search-foot .btn {
+    width: 100%;
+  }
+
+  .area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .list-layout,

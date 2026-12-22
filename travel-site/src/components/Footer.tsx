@@ -43,7 +43,8 @@ export function Footer({
         <section>
           <h2>旅遊服務</h2>
           <ul className="footer-links">
-            <li><Link href="/tours?type=group">團體旅遊</Link></li>
+            <li><Link href="/overseas">國外旅遊</Link></li>
+            <li><Link href="/domestic">國內旅遊</Link></li>
             <li><Link href="/tours?type=fit">自由行</Link></li>
             <li><Link href="/custom">客製包團・企業旅遊</Link></li>
             <li><Link href="/destinations">熱門目的地</Link></li>

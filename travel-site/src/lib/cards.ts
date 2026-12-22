@@ -1,12 +1,15 @@
 import 'server-only'
 import { getDestinations } from './content'
-import type { Tour } from './types'
+import type { Departure, Tour } from './types'
 import type { TourCardData } from '@/components/TourCard'
 
 export type TourListItem = TourCardData & {
   destinations: string[]
   regions: string[]
-  departureDates: string[]
+  /** Parts of Taiwan the tour visits. */
+  areas: string[]
+  departureCity?: string
+  departures: Pick<Departure, 'date' | 'status' | 'price'>[]
   searchText: string
 }
 
@@ -26,7 +29,11 @@ export const toCard = (t: Tour): TourListItem => {
     place: dests.map((d) => d.name).join('・'),
     destinations: t.destinations,
     regions: [...new Set(dests.map((d) => d.region))],
-    departureDates: (t.departures ?? []).filter((d) => d.status !== 'cancelled').map((d) => d.date),
+    areas: [...new Set(dests.flatMap((d) => (d.region === 'taiwan' && d.area ? [d.area] : [])))],
+    departureCity: t.departureCity,
+    departures: (t.departures ?? [])
+      .filter((d) => d.status !== 'cancelled')
+      .map(({ date, status, price }) => ({ date, status, price })),
     searchText: [t.title, t.summary, t.productCode, ...dests.map((d) => d.name), ...(t.highlights ?? [])]
       .filter(Boolean)
       .join(' ')

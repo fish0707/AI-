@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${base}/`, changeFrequency: 'daily', priority: 1 },
     { url: `${base}/tours`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${base}/overseas`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${base}/domestic`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${base}/custom`, priority: 0.8 },
     { url: `${base}/destinations`, priority: 0.7 },
     { url: `${base}/articles`, priority: 0.6 },

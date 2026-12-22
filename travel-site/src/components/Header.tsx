@@ -2,7 +2,8 @@ import Link from 'next/link'
 import type { SiteSettings } from '@/lib/types'
 
 const nav = [
-  { href: '/tours?type=group', label: '團體旅遊' },
+  { href: '/overseas', label: '國外旅遊' },
+  { href: '/domestic', label: '國內旅遊' },
   { href: '/tours?type=fit', label: '自由行' },
   { href: '/custom', label: '客製包團' },
   { href: '/destinations', label: '目的地' },

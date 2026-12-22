@@ -17,7 +17,18 @@ export const regions = [
   { label: '歐洲', value: 'europe' },
   { label: '美洲', value: 'america' },
   { label: '紐澳', value: 'oceania' },
+  { label: '海島度假', value: 'islands' },
+  { label: '中東・南亞・非洲', value: 'mideast' },
   { label: '其他', value: 'other' },
+] as const
+
+/** Parts of Taiwan, used by the 國內旅遊 page. */
+export const taiwanAreas = [
+  { label: '北部', value: 'north' },
+  { label: '中部', value: 'central' },
+  { label: '南部', value: 'south' },
+  { label: '東部', value: 'east' },
+  { label: '離島', value: 'offshore' },
 ] as const
 
 export const departureStatuses = [

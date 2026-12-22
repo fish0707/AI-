@@ -3,21 +3,23 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
-import type { Destination } from '@/lib/types'
-import { labelOf, regions, tourTypes } from '@/lib/options'
+import type { TourListItem } from '@/lib/cards'
 import { todayIso } from '@/lib/format'
-import { SearchBox } from './SearchBox'
-import { TourCard, type TourCardData } from './TourCard'
+import { labelOf, regions, taiwanAreas, tourTypes } from '@/lib/options'
+import {
+  dayRanges,
+  filterTours,
+  groupOf,
+  readQuery,
+  scopePages,
+  type ListDestination,
+  type TourQuery,
+  type TourScope,
+} from '@/lib/tourFilter'
+import { MediaImage } from './MediaImage'
+import { TourCard } from './TourCard'
+import { TourSearch } from './TourSearch'
 
-type Item = TourCardData & { destinations: string[]; regions: string[]; departureDates: string[]; searchText: string }
-type Dest = Pick<Destination, 'slug' | 'name' | 'region'>
-
-const dayRanges = [
-  { value: '1-4', label: '4 天以內', min: 1, max: 4 },
-  { value: '5-7', label: '5–7 天', min: 5, max: 7 },
-  { value: '8-10', label: '8–10 天', min: 8, max: 10 },
-  { value: '11-99', label: '11 天以上', min: 11, max: 99 },
-]
 const sorts = [
   { value: 'departure', label: '出發日近→遠' },
   { value: 'price-asc', label: '價格低→高' },
@@ -26,125 +28,115 @@ const sorts = [
 ]
 const PAGE_SIZE = 12
 
-export function TourList({ tours, destinations }: { tours: Item[]; destinations: Dest[] }) {
+export function TourList({
+  scope,
+  tours,
+  destinations,
+}: {
+  scope: TourScope
+  tours: TourListItem[]
+  destinations: ListDestination[]
+}) {
   const sp = useSearchParams()
-  const params = {
-    type: sp.get('type') || undefined,
-    destination: sp.get('destination') || undefined,
-    region: sp.get('region') || undefined,
-    month: sp.get('month') || undefined,
-    days: sp.get('days') || undefined,
-    q: sp.get('q') || undefined,
-    sort: sp.get('sort') || 'departure',
-  }
-  const page = Math.max(1, Number(sp.get('page')) || 1)
-
-  const filtered = useMemo(() => {
-    const today = todayIso()
-    const range = dayRanges.find((r) => r.value === params.days)
-    const q = params.q?.trim().toLowerCase()
-    const list = tours.filter((t) => {
-      if (params.type && t.tourType !== params.type) return false
-      if (params.destination && !t.destinations.includes(params.destination)) return false
-      if (params.region && !t.regions.includes(params.region)) return false
-      if (params.month && !t.departureDates.some((d) => d.startsWith(params.month!) && d >= today)) return false
-      if (range && (t.days < range.min || t.days > range.max)) return false
-      if (q && !t.searchText.includes(q)) return false
-      return true
-    })
-    const price = (t: Item) => t.priceFrom ?? Number.POSITIVE_INFINITY
-    switch (params.sort) {
-      case 'price-asc':
-        return list.sort((a, b) => price(a) - price(b))
-      case 'price-desc':
-        return list.sort((a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1))
-      case 'days':
-        return list.sort((a, b) => a.days - b.days)
-      default:
-        return list // already sorted by next departure at build time
-    }
-  }, [tours, params.type, params.destination, params.region, params.month, params.days, params.q, params.sort])
+  const query = useMemo(() => readQuery(sp), [sp])
+  const today = todayIso()
+  const filtered = useMemo(() => filterTours(tours, query, scope, today), [tours, query, scope, today])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const page = Math.min(totalPages, Math.max(1, Math.floor(Number(sp.get('page'))) || 1))
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
-  const dest = destinations.find((d) => d.slug === params.destination)
-  const heading =
-    [dest?.name, labelOf(regions, params.region), labelOf(tourTypes, params.type)].filter(Boolean).join('・') || '全部行程'
+  const { path, title } = scopePages[scope]
+  const groups = (scope === 'domestic' ? taiwanAreas : regions).filter((g) =>
+    destinations.some((d) => groupOf(d, scope) === g.value),
+  )
+  const dest = destinations.find((d) => d.slug === query.destination)
+  const picked = [dest?.name ?? groups.find((g) => g.value === query.region)?.label, labelOf(tourTypes, query.type)].filter(Boolean)
+  const heading = picked.length === 0 ? title : scope === 'all' ? picked.join('・') : [title, ...picked].join('・')
+  const isFiltered = Object.entries(query).some(([k, v]) => k !== 'sort' && v)
 
-  const linkWith = (patch: Record<string, string | undefined>) => {
+  const linkWith = (patch: TourQuery & { page?: string }) => {
     const next = new URLSearchParams()
-    for (const [k, v] of Object.entries({ ...params, page: undefined, ...patch })) if (v) next.set(k, v)
+    for (const [k, v] of Object.entries({ ...query, ...patch })) if (v) next.set(k, v)
     if (next.get('sort') === 'departure') next.delete('sort')
     const qs = next.toString()
-    return qs ? `/tours?${qs}` : '/tours'
+    return qs ? `${path}?${qs}` : path
   }
+
+  const filterGroup = (name: string, key: 'type' | 'region' | 'days', none: string, items: readonly { value: string; label: string }[]) => (
+    <>
+      <h2>{name}</h2>
+      <ul>
+        {[{ value: '', label: none }, ...items].map((item) => (
+          <li key={item.value}>
+            <Link
+              className={(query[key] ?? '') === item.value ? 'active' : ''}
+              href={linkWith({ [key]: item.value || undefined, ...(key === 'region' && { destination: undefined }) })}
+              scroll={false}
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
 
   return (
     <>
       <h1>{heading}</h1>
-      <SearchBox destinations={destinations as Destination[]} values={params} compact />
+      <TourSearch
+        key={sp.toString()}
+        scope={scope}
+        destinations={destinations}
+        cities={[...new Set(tours.map((t) => t.departureCity).filter((c) => c !== undefined && c !== ''))] as string[]}
+        values={query}
+        today={today}
+      />
+
+      {!isFiltered && scope !== 'all' && groups.length > 1 && (
+        <nav className="area-grid" aria-label={scope === 'domestic' ? '依地區找' : '依國家找'}>
+          {groups.map((g) => {
+            const items = destinations.filter((d) => groupOf(d, scope) === g.value)
+            return (
+              <div key={g.value} className="area-card">
+                <Link href={linkWith({ region: g.value })} className="area-photo">
+                  <MediaImage src={items.find((d) => d.heroImage)?.heroImage} alt="" />
+                  <strong>{g.label}</strong>
+                </Link>
+                <p>
+                  {items.map((d) => (
+                    <Link key={d.slug} href={linkWith({ destination: d.slug })}>
+                      {d.name}
+                    </Link>
+                  ))}
+                </p>
+              </div>
+            )
+          })}
+        </nav>
+      )}
 
       <div className="list-layout">
         <aside className="filters" aria-label="篩選條件">
-          <h2>行程類型</h2>
-          <ul>
-            <li>
-              <Link className={!params.type ? 'active' : ''} href={linkWith({ type: undefined })}>
-                全部
-              </Link>
-            </li>
-            {tourTypes.map((t) => (
-              <li key={t.value}>
-                <Link className={params.type === t.value ? 'active' : ''} href={linkWith({ type: t.value })}>
-                  {t.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <h2>區域</h2>
-          <ul>
-            <li>
-              <Link className={!params.region ? 'active' : ''} href={linkWith({ region: undefined })}>
-                全部
-              </Link>
-            </li>
-            {regions
-              .filter((r) => destinations.some((d) => d.region === r.value))
-              .map((r) => (
-                <li key={r.value}>
-                  <Link
-                    className={params.region === r.value ? 'active' : ''}
-                    href={linkWith({ region: r.value, destination: undefined })}
-                  >
-                    {r.label}
-                  </Link>
-                </li>
-              ))}
-          </ul>
-          <h2>天數</h2>
-          <ul>
-            <li>
-              <Link className={!params.days ? 'active' : ''} href={linkWith({ days: undefined })}>
-                不限
-              </Link>
-            </li>
-            {dayRanges.map((r) => (
-              <li key={r.value}>
-                <Link className={params.days === r.value ? 'active' : ''} href={linkWith({ days: r.value })}>
-                  {r.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {filterGroup('行程類型', 'type', '全部', tourTypes.filter((t) => tours.some((tour) => tour.tourType === t.value)))}
+          {groups.length > 1 && filterGroup(scope === 'domestic' ? '地區' : '區域', 'region', '全部', groups)}
+          {filterGroup('天數', 'days', '不限', dayRanges)}
         </aside>
 
         <section aria-live="polite">
           <div className="list-toolbar">
-            <p>共 {filtered.length} 個行程</p>
+            <p>
+              共 {filtered.length} 個行程
+              {isFiltered && (
+                <>
+                  　<Link href={path}>清除條件</Link>
+                </>
+              )}
+            </p>
             <div className="sorts">
               {sorts.map((s) => (
-                <Link key={s.value} className={params.sort === s.value ? 'active' : ''} href={linkWith({ sort: s.value })}>
+                <Link key={s.value} className={query.sort === s.value ? 'active' : ''} href={linkWith({ sort: s.value })} scroll={false}>
                   {s.label}
                 </Link>
               ))}
@@ -155,7 +147,7 @@ export function TourList({ tours, destinations }: { tours: Item[]; destinations:
             <div className="empty">
               <p>目前沒有符合條件的行程。</p>
               <p>
-                可以<Link href="/tours">清除條件</Link>，或<Link href="/custom">告訴我們您的需求</Link>，由專人為您規劃。
+                可以<Link href={path}>清除條件</Link>，或<Link href="/custom">告訴我們您的需求</Link>，由專人為您規劃。
               </p>
             </div>
           ) : (

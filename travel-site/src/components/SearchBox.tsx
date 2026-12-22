@@ -10,21 +10,13 @@ const nextMonths = (count: number) => {
   })
 }
 
-/** Plain GET form so search works without JavaScript and results have shareable URLs. */
-export function SearchBox({
-  destinations,
-  values = {},
-  compact = false,
-}: {
-  destinations: Destination[]
-  values?: Record<string, string | undefined>
-  compact?: boolean
-}) {
+/** Quick search on the home page. Plain GET form so search works without JavaScript and results have shareable URLs. */
+export function SearchBox({ destinations }: { destinations: Destination[] }) {
   return (
-    <form action="/tours" method="get" className={`search-box${compact ? ' search-box-compact' : ''}`} role="search">
+    <form action="/tours" method="get" className="search-box" role="search">
       <label>
         <span>目的地</span>
-        <select name="destination" defaultValue={values.destination ?? ''}>
+        <select name="destination">
           <option value="">全部目的地</option>
           {regions.map((r) => {
             const items = destinations.filter((d) => d.region === r.value)
@@ -43,7 +35,7 @@ export function SearchBox({
       </label>
       <label>
         <span>出發月份</span>
-        <select name="month" defaultValue={values.month ?? ''}>
+        <select name="month">
           <option value="">不限</option>
           {nextMonths(12).map((m) => (
             <option key={m.value} value={m.value}>
@@ -54,9 +46,8 @@ export function SearchBox({
       </label>
       <label className="search-keyword">
         <span>關鍵字</span>
-        <input type="search" name="q" defaultValue={values.q ?? ''} placeholder="例：賞櫻、溫泉、郵輪" />
+        <input type="search" name="q" placeholder="例：賞櫻、溫泉、郵輪" />
       </label>
-      {values.type && <input type="hidden" name="type" value={values.type} />}
       <button type="submit" className="btn btn-accent">
         搜尋行程
       </button>
