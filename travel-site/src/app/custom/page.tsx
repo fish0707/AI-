@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { InquiryForm } from '@/components/InquiryForm'
+import { Suspense } from 'react'
+import { CustomEntry, CustomEntryFromUrl } from '@/components/CustomEntry'
+import { toCard } from '@/lib/cards'
+import { getTours } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: '客製包團・企業旅遊',
@@ -16,8 +19,11 @@ const steps = [
 ]
 
 export default function CustomPage() {
+  const tours = getTours()
+    .filter((t) => t.tourType === 'custom')
+    .map(toCard)
   return (
-    <div className="container page narrow">
+    <div className="container page">
       <nav className="breadcrumb" aria-label="麵包屑">
         <Link href="/">首頁</Link> / <span>客製包團</span>
       </nav>
@@ -32,7 +38,9 @@ export default function CustomPage() {
           </li>
         ))}
       </ol>
-      <InquiryForm type="custom" />
+      <Suspense fallback={<CustomEntry tours={tours} />}>
+        <CustomEntryFromUrl tours={tours} />
+      </Suspense>
     </div>
   )
 }

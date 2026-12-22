@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Script from 'next/script'
-import { useActionState } from 'react'
+import { startTransition, useActionState, type FormEvent } from 'react'
 import type { InquiryState } from '@/lib/inquirySchema'
 
 export type InquiryTourOption = {
@@ -36,6 +36,7 @@ type Props = {
   tour?: InquiryTourOption | null
   defaultDate?: string
   defaultDestination?: string
+  defaultDays?: string
 }
 
 const initialState: InquiryState = { ok: false }
@@ -71,7 +72,7 @@ function Field({
   )
 }
 
-export function InquiryForm({ type, tour, defaultDate, defaultDestination }: Props) {
+export function InquiryForm({ type, tour, defaultDate, defaultDestination, defaultDays }: Props) {
   const [state, action, pending] = useActionState(submitInquiry, initialState)
   const e = state.errors ?? {}
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
@@ -90,10 +91,17 @@ export function InquiryForm({ type, tour, defaultDate, defaultDestination }: Pro
     )
   }
 
+  // Not <form action>: React would clear every field after each attempt, including failed ones.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    startTransition(() => action(data))
+  }
+
   const describedBy = (name: string) => (e[name as keyof typeof e] ? `e-${name}` : undefined)
 
   return (
-    <form action={action} className="inquiry-form" noValidate>
+    <form onSubmit={submit} className="inquiry-form" noValidate>
       <input type="hidden" name="type" value={type} />
       {tour && <input type="hidden" name="tour" value={tour.slug} />}
       {tour && <input type="hidden" name="tourTitle" value={tour.title} />}
@@ -110,7 +118,7 @@ export function InquiryForm({ type, tour, defaultDate, defaultDestination }: Pro
         </p>
       )}
 
-      {tour && (
+      {tour && type !== 'custom' && (
         <fieldset>
           <legend>行程資訊</legend>
           <p className="form-tour">{tour.title}</p>
@@ -148,7 +156,7 @@ export function InquiryForm({ type, tour, defaultDate, defaultDestination }: Pro
               <input id="f-travelPeriod" name="travelPeriod" placeholder="例：2027 年 4 月上旬" />
             </Field>
             <Field label="天數" name="days" error={e.days}>
-              <input id="f-days" name="days" placeholder="例：5–6 天" />
+              <input id="f-days" name="days" defaultValue={defaultDays} placeholder="例：5–6 天" />
             </Field>
             <Field label="每人預算" name="budget" error={e.budget}>
               <select id="f-budget" name="budget" defaultValue="">
@@ -197,7 +205,13 @@ export function InquiryForm({ type, tour, defaultDate, defaultDestination }: Pro
             </select>
           </Field>
           <Field
-            label={type === 'contact' ? '想詢問的內容' : '其他需求（飯店等級、飲食、行動不便長輩等）'}
+            label={
+              type === 'contact'
+                ? '想詢問的內容'
+                : type === 'custom' && tour
+                  ? '想調整的地方（景點、天數、飯店、餐食等）'
+                  : '其他需求（飯店等級、飲食、行動不便長輩等）'
+            }
             name="message"
             error={e.message}
             wide

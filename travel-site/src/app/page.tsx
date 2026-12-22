@@ -7,6 +7,7 @@ import { TourCard } from '@/components/TourCard'
 import { toCard } from '@/lib/cards'
 import { getArticles, getDestinations, getHomepage, getSettings, getTours } from '@/lib/content'
 import { formatDate } from '@/lib/format'
+import { channelUrl } from '@/lib/video'
 
 const defaultPromises = [
   { title: '合法立案・品保會員', text: '交通部觀光署核准立案旅行社，加入品保協會，旅遊消費有保障。' },
@@ -54,7 +55,7 @@ export default function HomePage() {
           email: settings.email || undefined,
           address: settings.address || undefined,
           url: process.env.NEXT_PUBLIC_SITE_URL || undefined,
-          sameAs: [settings.facebookUrl, settings.instagramUrl, settings.lineUrl].filter(Boolean),
+          sameAs: [settings.facebookUrl, settings.instagramUrl, settings.youtubeUrl && channelUrl(settings.youtubeUrl), settings.lineUrl].filter(Boolean),
         }}
       />
       <section className="hero">

@@ -29,6 +29,7 @@ export type SiteSettings = {
   messengerUrl?: string
   facebookUrl?: string
   instagramUrl?: string
+  youtubeUrl?: string
   notifyEmails?: string
 }
 

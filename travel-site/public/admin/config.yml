@@ -68,6 +68,7 @@ singletons:
       - { name: messengerUrl, label: Messenger 連結, widget: string, required: false, hint: "例：https://m.me/粉專帳號。沒有 LINE 時，右下角浮動按鈕改顯示 Messenger" }
       - { name: facebookUrl, label: Facebook 連結, widget: string, required: false }
       - { name: instagramUrl, label: Instagram 連結, widget: string, required: false }
+      - { name: youtubeUrl, label: YouTube 頻道連結, widget: string, required: false, hint: "例：https://www.youtube.com/@頻道帳號。填好後旅遊誌會自動顯示最新影片，每小時更新一次" }
       - name: notifyEmails
         label: 新詢問通知 Email
         widget: string
@@ -152,7 +153,7 @@ collections:
         default: group
         options:
           - { label: 團體旅遊, value: group }
-          - { label: 客製包團, value: custom }
+          - { label: 客製包團（自家行程，會列在客製包團頁）, value: custom }
           - { label: 精選合作行程（代售同業）, value: partner }
           - { label: 自由行, value: fit }
       - name: partnerName

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Page, SiteSettings } from '@/lib/types'
+import { channelUrl } from '@/lib/video'
 
 export function Footer({
   settings,
@@ -65,6 +66,7 @@ export function Footer({
             {settings.messengerUrl && <a href={settings.messengerUrl} target="_blank" rel="noopener noreferrer">Messenger</a>}
             {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a>}
             {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>}
+            {settings.youtubeUrl && <a href={channelUrl(settings.youtubeUrl)} target="_blank" rel="noopener noreferrer">YouTube</a>}
           </div>
         </section>
       </div>

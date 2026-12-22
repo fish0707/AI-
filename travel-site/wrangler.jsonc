@@ -22,5 +22,7 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Hourly: copy the newest YouTube videos into D1 (worker/youtube.ts).
+  "triggers": { "crons": ["17 * * * *"] },
   "observability": { "enabled": true }
 }

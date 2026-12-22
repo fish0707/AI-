@@ -4,6 +4,7 @@
  * Static pages (the Next.js export in /out) are served directly by Workers Static
  * Assets, which is free and unmetered. This Worker only handles:
  *   POST /api/inquiry       booking / inquiry form submissions → D1
+ *   GET  /api/videos        newest YouTube videos, refreshed hourly by the cron trigger
  *   GET  /staff/inquiries   password-protected list of submissions (HTML)
  *   GET  /staff/inquiries.csv  the same list as a CSV download (Excel-friendly)
  */
@@ -11,6 +12,7 @@ import settings from '../content/settings.json'
 import { inquirySchema, type InquiryInput, type InquiryState } from '../src/lib/inquirySchema'
 import { notifyNewInquiry, type NotifyEnv } from '../src/lib/notify'
 import { inquiryStatuses, inquiryTypes, labelOf } from '../src/lib/options'
+import { getVideos, syncYouTube } from './youtube'
 
 export interface Env extends NotifyEnv {
   ASSETS: Fetcher
@@ -19,6 +21,8 @@ export interface Env extends NotifyEnv {
   /** Password for /staff pages. Without it the staff pages stay disabled. */
   STAFF_PASSWORD?: string
 }
+
+const youtubeChannel = (settings as { youtubeUrl?: string }).youtubeUrl?.trim()
 
 const RATE_LIMIT_WINDOW_MINUTES = 10
 const RATE_LIMIT_MAX = 5
@@ -120,6 +124,11 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
   ctx.waitUntil(notifyNewInquiry(input, env, (settings as { notifyEmails?: string }).notifyEmails, `${url.origin}/staff/inquiries`))
 
   return json({ ok: true, message: '已收到您的需求，專人會在一個工作天內與您聯繫。' })
+}
+
+async function handleVideos(env: Env): Promise<Response> {
+  const videos = youtubeChannel ? await getVideos(env.DB, youtubeChannel) : []
+  return Response.json({ videos }, { headers: { 'Cache-Control': videos.length ? 'public, max-age=300' : 'no-store' } })
 }
 
 // ---------- Staff pages ----------
@@ -231,6 +240,10 @@ export default {
       if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } })
       return handleInquiry(request, env, ctx)
     }
+    if (pathname === '/api/videos') {
+      if (request.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET' } })
+      return handleVideos(env)
+    }
     if (pathname === '/staff/inquiries' || pathname === '/staff/inquiries.csv') {
       return staffInquiries(request, env, pathname.endsWith('.csv'))
     }
@@ -245,5 +258,8 @@ export default {
       }
     }
     return env.ASSETS.fetch(request)
+  },
+  async scheduled(_controller, env): Promise<void> {
+    if (youtubeChannel) await syncYouTube(env.DB, youtubeChannel)
   },
 } satisfies ExportedHandler<Env>

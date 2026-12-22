@@ -29,6 +29,8 @@
 - 行程列表 `/tours`：依類型、目的地、地區、出發月份、天數、關鍵字篩選，排序與分頁（網址可分享）
 - 行程頁：特色、梯次價格與機位、每日行程、費用包含／不含、注意事項、PDF、TouristTrip 結構化資料（SEO）
 - 報名詢問 `/inquiry`、客製包團 `/custom`：表單驗證、防機器人（honeypot、同 IP 10 分鐘 5 次、可選 Turnstile）、個資同意
+- 客製包團頁列出自家行程（類型「客製包團」），「我想調整這個行程」會把行程帶入表單；沒有上架行程時只顯示表單
+- 旅遊誌顯示 YouTube 最新影片：後台「網站設定」填 `youtubeUrl` 即可，Worker 每小時由頻道 RSS 更新到 D1（`worker/youtube.ts`），不需金鑰
 - 新詢問通知：Email（Resend）與 LINE 官方帳號推播，皆為選用
 - 品牌設定：品牌名、Logo、主色／強調色、品牌故事，全站自動套用
 - 旅行業法規資訊：執照字號、品保會員編號、履約保證保險、定型化契約與個資告知頁
@@ -47,7 +49,8 @@ public/admin/         Sveltia CMS（index.html、config.yml）
 public/uploads/       後台上傳的圖片（自動轉 WebP）
 src/app/              Next.js 頁面（全部靜態輸出）
 src/lib/content.ts    讀取 content/ 的函式
-worker/index.ts       Cloudflare Worker：詢問單 API 與員工頁
+worker/index.ts       Cloudflare Worker：詢問單 API、影片 API 與員工頁
+worker/youtube.ts     YouTube 最新影片同步
 migrations/           D1 資料表
 wrangler.jsonc        Cloudflare 設定
 ```

@@ -50,6 +50,13 @@ export default async function TourPage({ params }: { params: Params }) {
   const departures = upcomingDepartures(tour)
   const destinations = getDestinations().filter((d) => tour.destinations.includes(d.slug))
   const inquiryHref = (date?: string) => `/inquiry?tour=${encodeURIComponent(tour.slug)}${date ? `&date=${date}` : ''}`
+  // Our own tours can be adjusted: without fixed dates the main button opens the custom form.
+  const customHref = tour.tourType === 'custom' ? `/custom?tour=${encodeURIComponent(tour.slug)}` : null
+  const mainCta = departures.length
+    ? { href: '#departures', label: '選擇出發日' }
+    : customHref
+      ? { href: customHref, label: '我想調整這個行程' }
+      : { href: inquiryHref(), label: '我要詢問' }
 
   const related = getTours()
     .filter((t) => t.slug !== tour.slug && t.destinations.some((d) => tour.destinations.includes(d)))
@@ -158,10 +165,15 @@ export default async function TourPage({ params }: { params: Params }) {
               ) : (
                 <p className="price price-ask">依人數與需求報價</p>
               )}
-              <Link href={departures.length ? '#departures' : inquiryHref()} className="btn btn-accent btn-lg">
-                {departures.length ? '選擇出發日' : '我要詢問'}
+              <Link href={mainCta.href} className="btn btn-accent btn-lg">
+                {mainCta.label}
               </Link>
             </div>
+            {customHref && departures.length > 0 && (
+              <p>
+                日期或內容不合適？<Link href={customHref}>我想調整這個行程</Link>
+              </p>
+            )}
           </div>
         </div>
 
@@ -363,8 +375,8 @@ export default async function TourPage({ params }: { params: Params }) {
             <span className="price price-ask">洽詢報價</span>
           )}
         </div>
-        <Link href={departures.length ? '#departures' : inquiryHref()} className="btn btn-accent">
-          {departures.length ? '選擇出發日' : '我要詢問'}
+        <Link href={mainCta.href} className="btn btn-accent">
+          {mainCta.label}
         </Link>
       </div>
     </>

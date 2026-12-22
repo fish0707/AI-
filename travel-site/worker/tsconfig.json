@@ -11,5 +11,5 @@
     "resolveJsonModule": true,
     "isolatedModules": true
   },
-  "include": ["./**/*.ts", "../src/lib/inquirySchema.ts", "../src/lib/notify.ts", "../src/lib/options.ts"]
+  "include": ["./**/*.ts", "../src/lib/inquirySchema.ts", "../src/lib/notify.ts", "../src/lib/options.ts", "../src/lib/video.ts"]
 }
