@@ -1,6 +1,7 @@
 {
   "name": "京阪神",
   "region": "japan",
+  "partnerArea": "A-03",
   "order": 20,
   "intro": "京都古寺、大阪美食、神戶夜景。",
   "heroImage": "/uploads/dest-kansai.webp"

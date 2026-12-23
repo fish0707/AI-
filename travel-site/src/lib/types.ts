@@ -30,6 +30,8 @@ export type SiteSettings = {
   facebookUrl?: string
   instagramUrl?: string
   youtubeUrl?: string
+  /** Sub-sites that wholesalers gave us (src/lib/partners.ts). */
+  partnerSites?: { label: string; url: string }[]
   notifyEmails?: string
 }
 
@@ -47,6 +49,8 @@ export type Destination = {
   region: string
   /** Part of Taiwan (taiwanAreas); only for region 'taiwan'. */
   area?: string
+  /** Area code on wholesaler sub-sites, such as A-01 (src/lib/partners.ts). */
+  partnerArea?: string
   heroImage?: Image
   intro?: string
   order?: number
@@ -81,6 +85,8 @@ export type Tour = {
   productCode?: string
   tourType: TourType
   partnerName?: string // internal note, never rendered
+  /** The same tour on a wholesaler sub-site, where customers book it. */
+  bookingUrl?: string
   destinations: string[]
   days: number
   nights?: number

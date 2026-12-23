@@ -3,7 +3,7 @@ import type { Destination } from './types'
 
 /** Which tours a list page covers. */
 export type TourScope = 'all' | 'overseas' | 'domestic'
-export type ListDestination = Pick<Destination, 'slug' | 'name' | 'region' | 'area' | 'heroImage'>
+export type ListDestination = Pick<Destination, 'slug' | 'name' | 'region' | 'area' | 'partnerArea' | 'heroImage'>
 
 export const scopePages: Record<TourScope, { path: string; title: string }> = {
   all: { path: '/tours', title: '全部行程' },

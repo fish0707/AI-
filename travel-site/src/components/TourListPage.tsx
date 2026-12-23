@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { toCard } from '@/lib/cards'
-import { getDestinations, getTours } from '@/lib/content'
+import { getDestinations, getSettings, getTours } from '@/lib/content'
+import { getPartnerSites } from '@/lib/partners'
 import { destinationInScope, scopePages, tourInScope, type TourScope } from '@/lib/tourFilter'
 import { TourCard } from './TourCard'
 import { TourList } from './TourList'
@@ -13,8 +14,10 @@ export function TourListPage({ scope }: { scope: TourScope }) {
     .filter((t) => tourInScope(t, scope))
   const destinations = getDestinations()
     .filter((d) => destinationInScope(d, scope))
-    .map(({ slug, name, region, area, heroImage }) => ({ slug, name, region, area, heroImage }))
+    .map(({ slug, name, region, area, partnerArea, heroImage }) => ({ slug, name, region, area, partnerArea, heroImage }))
   const { title } = scopePages[scope]
+  // Domestic tours are the agency's own; the sub-sites are used for tours abroad.
+  const partnerSites = scope === 'domestic' ? [] : getPartnerSites(getSettings())
 
   // Without JavaScript (and for search engines) the full list is shown; the
   // interactive filters replace it in the browser.
@@ -35,7 +38,7 @@ export function TourListPage({ scope }: { scope: TourScope }) {
         <Link href="/">首頁</Link> / <span>{scope === 'all' ? '旅遊行程' : title}</span>
       </nav>
       <Suspense fallback={fallback}>
-        <TourList scope={scope} tours={tours} destinations={destinations} />
+        <TourList scope={scope} tours={tours} destinations={destinations} partnerSites={partnerSites} />
       </Suspense>
     </div>
   )

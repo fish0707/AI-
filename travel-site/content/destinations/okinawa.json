@@ -1,6 +1,7 @@
 {
   "name": "沖繩",
   "region": "japan",
+  "partnerArea": "A-07",
   "order": 30,
   "intro": "飛行時間短，海島度假與親子旅遊首選。",
   "heroImage": "/uploads/dest-okinawa.webp"

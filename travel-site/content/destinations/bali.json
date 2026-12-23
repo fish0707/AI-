@@ -1,6 +1,7 @@
 {
   "name": "峇里島",
   "region": "sea",
+  "partnerArea": "E-02",
   "order": 50,
   "intro": "私人泳池別墅、梯田與海神廟夕陽。",
   "heroImage": "/uploads/dest-bali.webp"

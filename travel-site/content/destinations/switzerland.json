@@ -1,6 +1,7 @@
 {
   "name": "瑞士",
   "region": "europe",
+  "partnerArea": "L-01",
   "order": 70,
   "intro": "少女峰、冰河列車與湖光山色。",
   "heroImage": "/uploads/dest-switzerland.webp"

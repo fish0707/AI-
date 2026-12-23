@@ -11,12 +11,15 @@ export function TourSearch({
   scope,
   destinations,
   cities,
+  extraRegions,
   values,
   today,
 }: {
   scope: TourScope
   destinations: ListDestination[]
   cities: string[]
+  /** Regions to offer even without a destination of our own. */
+  extraRegions: string[]
   values: TourQuery
   today: string
 }) {
@@ -38,7 +41,7 @@ export function TourSearch({
           <option value="">不限</option>
           {groups.map((g) => {
             const items = destinations.filter((d) => groupOf(d, scope) === g.value)
-            if (items.length === 0) return null
+            if (items.length === 0 && !extraRegions.includes(g.value)) return null
             return (
               <optgroup key={g.value} label={g.label}>
                 <option value={regionPlace(g.value)}>{g.label}全部</option>

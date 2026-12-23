@@ -1,6 +1,7 @@
 {
   "name": "北海道",
   "region": "japan",
+  "partnerArea": "A-01",
   "order": 10,
   "intro": "冬季雪祭、流冰、溫泉，夏季薰衣草花海。",
   "heroImage": "/uploads/dest-hokkaido.webp"

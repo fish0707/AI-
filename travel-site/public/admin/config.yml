@@ -69,6 +69,20 @@ singletons:
       - { name: facebookUrl, label: Facebook 連結, widget: string, required: false }
       - { name: instagramUrl, label: Instagram 連結, widget: string, required: false }
       - { name: youtubeUrl, label: YouTube 頻道連結, widget: string, required: false, hint: "例：https://www.youtube.com/@頻道帳號。填好後旅遊誌會自動顯示最新影片，每小時更新一次" }
+      - name: partnerSites
+        label: 同業分站（可樂、雄獅等）
+        label_singular: 分站
+        widget: list
+        required: false
+        hint: 填好後，「國外旅遊」搜尋結果下方會出現「更多出團行程」按鈕，帶客人到分站。沒有填就不會顯示。
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: 顯示名稱, widget: string, hint: 客人會看到，例：精選團體行程 }
+          - name: url
+            label: 分站連結
+            widget: string
+            hint: 貼上全航專屬的分站連結。網址是 agenttour.com.tw 的，要貼含有「LinkParams=數字」的完整連結，才能帶入出發地、地區和日期。
+            pattern: ['^https?://\S+$', 請貼上 https:// 開頭的完整網址]
       - name: notifyEmails
         label: 新詢問通知 Email
         widget: string
@@ -160,6 +174,12 @@ collections:
         label: 合作同業名稱（內部備註，不會顯示在網站）
         widget: string
         required: false
+      - name: bookingUrl
+        label: 分站行程連結（代售行程用）
+        widget: string
+        required: false
+        hint: 貼上同業分站的行程網址，行程頁的主要按鈕會變成「查看機位與報名」並另開該網址。
+        pattern: ['^https?://\S+$', 請貼上 https:// 開頭的完整網址]
       - name: destinations
         label: 目的地
         widget: relation
@@ -268,6 +288,88 @@ collections:
           - { label: 南部, value: south }
           - { label: 東部, value: east }
           - { label: 離島, value: offshore }
+      - name: partnerArea
+        label: 同業分站地區（選填）
+        widget: select
+        required: false
+        hint: 選了之後，客人找這個目的地時，分站按鈕會直接開到這一區。
+        options:
+          - { label: "歐洲（全部）", value: L }
+          - { label: "歐洲｜中西歐（英國、法國、荷蘭、比利時、德國、瑞士、Club Med）", value: L-01 }
+          - { label: "歐洲｜東歐（奧地利、捷克、匈牙利、波蘭、克羅埃西亞）", value: L-02 }
+          - { label: "歐洲｜北歐（丹麥、挪威、芬蘭、瑞典、冰島、波羅的海三小國）", value: L-03 }
+          - { label: "歐洲｜南歐（義大利、西班牙、葡萄牙、希臘、馬爾他）", value: L-04 }
+          - { label: "歐洲｜俄羅斯", value: L-05 }
+          - { label: "日本（全部）", value: A }
+          - { label: "日本｜北海道、滑雪團、Club Med", value: A-01 }
+          - { label: "日本｜關東（東京、富士山、輕井澤、靜岡、日光）", value: A-02 }
+          - { label: "日本｜關西（大阪、京都、奈良、神戶、南紀）", value: A-03 }
+          - { label: "日本｜北陸（立山黑部、名古屋、小松、富山）、滑雪團", value: A-04 }
+          - { label: "日本｜東北（山形、花卷、仙台、青森、秋田）、滑雪團", value: A-05 }
+          - { label: "日本｜九州（福岡、長崎、熊本、宮崎、鹿兒島）", value: A-06 }
+          - { label: "日本｜四國（高松、岡山、松山）、山陰山陽（廣島、鳥取）", value: A-08 }
+          - { label: "日本｜沖繩、石垣島Club Med、宮古島", value: A-07 }
+          - { label: "韓國（全部）", value: B }
+          - { label: "韓國｜首爾、清州、滑雪團", value: B-01 }
+          - { label: "韓國｜釜山、大邱、務安", value: B-02 }
+          - { label: "韓國｜濟州島", value: B-03 }
+          - { label: "泰國（全部）", value: C }
+          - { label: "泰國｜曼谷（芭達雅、華欣、大城、北碧府）", value: C-01 }
+          - { label: "泰國｜泰北（清邁、清萊）", value: C-03 }
+          - { label: "泰國｜普吉島、Club Med、蘇美島", value: C-02 }
+          - { label: "馬新（全部）", value: D }
+          - { label: "馬新｜吉隆坡、馬六甲", value: D-02 }
+          - { label: "馬新｜檳城、蘭卡威、邦喀島", value: D-03 }
+          - { label: "馬新｜東馬（沙巴、沙勞越）、汶萊", value: D-04 }
+          - { label: "馬新｜新加坡", value: D-05 }
+          - { label: "馬新｜馬來西亞＋新加坡", value: D-06 }
+          - { label: "印尼（全部）", value: E }
+          - { label: "印尼｜峇里島、Club Med", value: E-02 }
+          - { label: "印尼｜雅加達、泗水、印尼全覽、民丹島Club Med", value: E-03 }
+          - { label: "菲律賓（全部）", value: P }
+          - { label: "菲律賓｜宿霧", value: P-01 }
+          - { label: "菲律賓｜長灘島", value: P-02 }
+          - { label: "菲律賓｜巴拉望", value: P-03 }
+          - { label: "菲律賓｜馬尼拉、克拉克", value: P-04 }
+          - { label: "中南半島（全部）", value: F }
+          - { label: "中南半島｜北越（河內、下龍灣、沙壩、越南＋中國）", value: F-02 }
+          - { label: "中南半島｜中越（峴港、順化、會安）", value: F-05 }
+          - { label: "中南半島｜南越（胡志明市、芽莊、大叻、芹苴、富國島）", value: F-06 }
+          - { label: "中南半島｜柬埔寨（金邊、吳哥窟）", value: F-01 }
+          - { label: "中南半島｜寮國", value: F-04 }
+          - { label: "港澳廣東（全部）", value: H }
+          - { label: "港澳廣東｜香港(香港、港澳、深圳)", value: H-01 }
+          - { label: "港澳廣東｜澳門", value: H-02 }
+          - { label: "港澳廣東｜廣東(珠海、廣州、清遠、佛山、江門、汕頭)", value: H-03 }
+          - { label: "美加（全部）", value: I }
+          - { label: "美加｜美西、國家公園", value: I-01 }
+          - { label: "美加｜美東、美加東、美南、美國全覽", value: I-04 }
+          - { label: "美加｜阿拉斯加", value: I-07 }
+          - { label: "美加｜夏威夷", value: I-02 }
+          - { label: "美加｜加拿大（加西、加東、美加雙國、黃刀鎮）", value: I-03 }
+          - { label: "美加｜中南美洲（祕魯、智利、玻利維亞、阿根廷、墨西哥）", value: I-05 }
+          - { label: "南亞中東非洲（全部）", value: M }
+          - { label: "南亞中東非洲｜土耳其、中東（杜拜、阿拉伯、以色列、約旦）", value: M-01 }
+          - { label: "南亞中東非洲｜南亞（印度、不丹、尼泊爾、斯里蘭卡）", value: M-02 }
+          - { label: "南亞中東非洲｜非洲（埃及、南非、肯亞、摩洛哥）", value: M-04 }
+          - { label: "太平洋印度洋島嶼（全部）", value: J }
+          - { label: "太平洋印度洋島嶼｜馬爾地夫、Club Med", value: J-03 }
+          - { label: "太平洋印度洋島嶼｜關島", value: J-01 }
+          - { label: "太平洋印度洋島嶼｜帛琉", value: J-02 }
+          - { label: "太平洋印度洋島嶼｜模里西斯Club Med、塞席爾Club Med", value: J-04 }
+          - { label: "紐澳（全部）", value: K }
+          - { label: "紐澳｜澳洲（雪梨、黃金海岸、墨爾本）", value: K-01 }
+          - { label: "紐澳｜澳洲（雙城、全覽）", value: K-02 }
+          - { label: "紐澳｜西澳（柏斯）、南澳（塔斯馬尼亞）", value: K-04 }
+          - { label: "紐澳｜紐西蘭、紐澳雙國", value: K-03 }
+          - { label: "全球郵輪（全部）", value: N }
+          - { label: "全球郵輪｜台灣出發郵輪（基隆港／高雄港往返）", value: N-06 }
+          - { label: "全球郵輪｜美洲郵輪（阿拉斯加、美墨、美加東、夏威夷、加勒比海）", value: N-02 }
+          - { label: "全球郵輪｜地中海郵輪（地中海、亞得里亞海、愛琴海）", value: N-03 }
+          - { label: "全球郵輪｜歐洲河輪（萊茵河、塞納河、斗羅河、多瑙河、隆河）", value: N-04 }
+          - { label: "全球郵輪｜北歐郵輪（北歐、冰島、英國愛爾蘭、波羅的海）", value: N-08 }
+          - { label: "全球郵輪｜大洋洲郵輪（紐澳、南太平洋）", value: N-05 }
+          - { label: "全球郵輪｜亞洲郵輪（日韓、東南亞、中港澳）", value: N-01 }
       - { name: order, label: 排序（數字小的在前）, widget: number, value_type: int, default: 100, required: false }
       - { name: heroImage, label: 圖片, widget: image, required: false }
       - { name: intro, label: 簡介, widget: text, required: false }

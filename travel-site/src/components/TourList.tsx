@@ -6,6 +6,7 @@ import { useMemo } from 'react'
 import type { TourListItem } from '@/lib/cards'
 import { todayIso } from '@/lib/format'
 import { labelOf, regions, taiwanAreas, tourTypes } from '@/lib/options'
+import { partnerCities, partnerRegions, type PartnerSite } from '@/lib/partners'
 import {
   dayRanges,
   filterTours,
@@ -17,6 +18,7 @@ import {
   type TourScope,
 } from '@/lib/tourFilter'
 import { MediaImage } from './MediaImage'
+import { PartnerTours } from './PartnerTours'
 import { TourCard } from './TourCard'
 import { TourSearch } from './TourSearch'
 
@@ -32,10 +34,12 @@ export function TourList({
   scope,
   tours,
   destinations,
+  partnerSites,
 }: {
   scope: TourScope
   tours: TourListItem[]
   destinations: ListDestination[]
+  partnerSites: PartnerSite[]
 }) {
   const sp = useSearchParams()
   const query = useMemo(() => readQuery(sp), [sp])
@@ -51,8 +55,10 @@ export function TourList({
     destinations.some((d) => groupOf(d, scope) === g.value),
   )
   const dest = destinations.find((d) => d.slug === query.destination)
-  const picked = [dest?.name ?? groups.find((g) => g.value === query.region)?.label, labelOf(tourTypes, query.type)].filter(Boolean)
+  const picked = [dest?.name ?? (labelOf(scope === 'domestic' ? taiwanAreas : regions, query.region) || undefined), labelOf(tourTypes, query.type)].filter(Boolean)
   const heading = picked.length === 0 ? title : scope === 'all' ? picked.join('・') : [title, ...picked].join('・')
+  const hasPartners = partnerSites.length > 0
+  const cities = [...new Set([...tours.map((t) => t.departureCity ?? ''), ...(hasPartners ? partnerCities : [])])].filter(Boolean)
   const isFiltered = Object.entries(query).some(([k, v]) => k !== 'sort' && v)
 
   const linkWith = (patch: TourQuery & { page?: string }) => {
@@ -89,7 +95,8 @@ export function TourList({
         key={sp.toString()}
         scope={scope}
         destinations={destinations}
-        cities={[...new Set(tours.map((t) => t.departureCity).filter((c) => c !== undefined && c !== ''))] as string[]}
+        cities={cities}
+        extraRegions={hasPartners ? partnerRegions : []}
         values={query}
         today={today}
       />
@@ -167,6 +174,8 @@ export function TourList({
               ))}
             </nav>
           )}
+
+          <PartnerTours sites={partnerSites} query={query} destination={dest} today={today} />
         </section>
       </div>
     </>

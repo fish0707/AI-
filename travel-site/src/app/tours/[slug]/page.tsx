@@ -11,6 +11,7 @@ import { getDestinations, getSettings, getTour, getTours, upcomingDepartures } f
 import { formatDate, formatPrice } from '@/lib/format'
 import { absoluteUrl } from '@/lib/media'
 import { labelOf, tourTypes } from '@/lib/options'
+import { externalUrl } from '@/lib/partners'
 
 type Params = Promise<{ slug: string }>
 
@@ -52,6 +53,7 @@ export default async function TourPage({ params }: { params: Params }) {
   const inquiryHref = (date?: string) => `/inquiry?tour=${encodeURIComponent(tour.slug)}${date ? `&date=${date}` : ''}`
   // Our own tours can be adjusted: without fixed dates the main button opens the custom form.
   const customHref = tour.tourType === 'custom' ? `/custom?tour=${encodeURIComponent(tour.slug)}` : null
+  const bookingHref = externalUrl(tour.bookingUrl)
   const mainCta = departures.length
     ? { href: '#departures', label: '選擇出發日' }
     : customHref
@@ -165,10 +167,21 @@ export default async function TourPage({ params }: { params: Params }) {
               ) : (
                 <p className="price price-ask">依人數與需求報價</p>
               )}
-              <Link href={mainCta.href} className="btn btn-accent btn-lg">
-                {mainCta.label}
-              </Link>
+              {bookingHref ? (
+                <a href={bookingHref} className="btn btn-accent btn-lg" target="_blank" rel="noopener">
+                  查看機位與報名
+                </a>
+              ) : (
+                <Link href={mainCta.href} className="btn btn-accent btn-lg">
+                  {mainCta.label}
+                </Link>
+              )}
             </div>
+            {bookingHref && (
+              <p>
+                會另開合作的訂購網站，售價與機位以該網站為準。想先了解？<Link href={inquiryHref()}>我要詢問</Link>
+              </p>
+            )}
             {customHref && departures.length > 0 && (
               <p>
                 日期或內容不合適？<Link href={customHref}>我想調整這個行程</Link>
@@ -375,9 +388,15 @@ export default async function TourPage({ params }: { params: Params }) {
             <span className="price price-ask">洽詢報價</span>
           )}
         </div>
-        <Link href={mainCta.href} className="btn btn-accent">
-          {mainCta.label}
-        </Link>
+        {bookingHref ? (
+          <a href={bookingHref} className="btn btn-accent" target="_blank" rel="noopener">
+            查看機位與報名
+          </a>
+        ) : (
+          <Link href={mainCta.href} className="btn btn-accent">
+            {mainCta.label}
+          </Link>
+        )}
       </div>
     </>
   )
